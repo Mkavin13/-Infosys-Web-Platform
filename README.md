@@ -71,6 +71,11 @@ Navigate into the `backend` folder and compile/run the application:
 cd backend
 mvn clean spring-boot:run
 ```
+If you want to use the MySQL profile instead, start the database container first and then run:
+```bash
+docker compose up -d db
+SPRING_PROFILES_ACTIVE=mysql mvn spring-boot:run
+```
 The server will start up on `http://localhost:8080`.
 Upon boot, Flyway will run all migrations to create tables and pre-populate the IPCC emission factors and default gamification badges.
 
