@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ResponsiveContainer,
   PieChart,
@@ -62,7 +62,7 @@ import {
 
 const API_BASE = 'http://localhost:8081/api';
 
-// â”€â”€â”€ Google OAuth2 Configuration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Google OAuth2 Configuration ──────────────────────────────────────────────
 const GOOGLE_CLIENT_ID = '187334985650-4i3chk5boohhlta7cmlop4eeike7hrbo.apps.googleusercontent.com';
 
 // Factor coefficient values for client-side live calculator preview
@@ -103,28 +103,28 @@ const CATEGORY_COLORS = {
 };
 
 const BADGE_DEFINITIONS = [
-  { id: 'earth_savior', name: 'Earth Savior', icon: 'ðŸŒ', description: 'Awarded to the #1 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', glow: 'rgba(255, 215, 0, 0.5)' },
-  { id: 'climate_guardian', name: 'Climate Guardian', icon: 'ðŸ›¡ï¸', description: 'Awarded to the #2 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%)', glow: 'rgba(192, 192, 192, 0.5)' },
-  { id: 'eco_warrior', name: 'Eco Warrior', icon: 'âš”ï¸', description: 'Awarded to the #3 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)', glow: 'rgba(205, 127, 50, 0.5)' },
-  { id: 'eco_pioneer', name: 'Eco Pioneer', icon: 'ðŸƒ', description: 'Log your first environmental activity.', gradient: 'var(--grad-primary)', glow: 'rgba(0, 240, 255, 0.4)' },
-  { id: 'green_commuter', name: 'Green Commuter', icon: 'ðŸš²', description: 'Log 10+ public transit or bike rides.', gradient: 'linear-gradient(135deg, #00f0ff 0%, #1b64ff 100%)', glow: 'rgba(0, 240, 255, 0.4)' },
-  { id: 'plant_power', name: 'Plant Power', icon: 'ðŸŽ', description: 'Log multiple vegetarian or vegan meals.', gradient: 'linear-gradient(135deg, #39ff14 0%, #00f0ff 100%)', glow: 'rgba(57, 255, 20, 0.4)' },
-  { id: 'goal_crusher', name: 'Goal Crusher', icon: 'ðŸ†', description: 'Successfully complete a carbon reduction goal.', gradient: 'linear-gradient(135deg, #ffc800 0%, #ff007f 100%)', glow: 'rgba(255, 200, 0, 0.4)' },
-  { id: 'carbon_champion', name: 'Carbon Champion', icon: 'ðŸ…', description: 'Keep your monthly footprint below 50kg.', gradient: 'linear-gradient(135deg, #ff007f 0%, #ff3366 100%)', glow: 'rgba(255, 0, 127, 0.4)' },
-  { id: 'streak_7', name: '7-Day Logging Streak', icon: 'ðŸ”¥', description: 'Maintain an active logging streak for 7 days.', gradient: 'linear-gradient(135deg, #ffc800 0%, #ff3366 100%)', glow: 'rgba(255, 200, 0, 0.4)' },
-  { id: 'streak_30', name: '30-Day Logging Streak', icon: 'ðŸŒŸ', description: 'Maintain an active logging streak for 30 days.', gradient: 'linear-gradient(135deg, #ff007f 0%, #1b64ff 100%)', glow: 'rgba(255, 0, 127, 0.4)' }
+  { id: 'earth_savior', name: 'Earth Savior', icon: '🌍', description: 'Awarded to the #1 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', glow: 'rgba(255, 215, 0, 0.5)' },
+  { id: 'climate_guardian', name: 'Climate Guardian', icon: '🛡️', description: 'Awarded to the #2 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #C0C0C0 0%, #A9A9A9 100%)', glow: 'rgba(192, 192, 192, 0.5)' },
+  { id: 'eco_warrior', name: 'Eco Warrior', icon: '⚔️', description: 'Awarded to the #3 user on the global leaderboard.', gradient: 'linear-gradient(135deg, #CD7F32 0%, #8B4513 100%)', glow: 'rgba(205, 127, 50, 0.5)' },
+  { id: 'eco_pioneer', name: 'Eco Pioneer', icon: '🍃', description: 'Log your first environmental activity.', gradient: 'var(--grad-primary)', glow: 'rgba(0, 240, 255, 0.4)' },
+  { id: 'green_commuter', name: 'Green Commuter', icon: '🚲', description: 'Log 10+ public transit or bike rides.', gradient: 'linear-gradient(135deg, #00f0ff 0%, #1b64ff 100%)', glow: 'rgba(0, 240, 255, 0.4)' },
+  { id: 'plant_power', name: 'Plant Power', icon: '🍎', description: 'Log multiple vegetarian or vegan meals.', gradient: 'linear-gradient(135deg, #39ff14 0%, #00f0ff 100%)', glow: 'rgba(57, 255, 20, 0.4)' },
+  { id: 'goal_crusher', name: 'Goal Crusher', icon: '🏆', description: 'Successfully complete a carbon reduction goal.', gradient: 'linear-gradient(135deg, #ffc800 0%, #ff007f 100%)', glow: 'rgba(255, 200, 0, 0.4)' },
+  { id: 'carbon_champion', name: 'Carbon Champion', icon: '🏅', description: 'Keep your monthly footprint below 50kg.', gradient: 'linear-gradient(135deg, #ff007f 0%, #ff3366 100%)', glow: 'rgba(255, 0, 127, 0.4)' },
+  { id: 'streak_7', name: '7-Day Logging Streak', icon: '🔥', description: 'Maintain an active logging streak for 7 days.', gradient: 'linear-gradient(135deg, #ffc800 0%, #ff3366 100%)', glow: 'rgba(255, 200, 0, 0.4)' },
+  { id: 'streak_30', name: '30-Day Logging Streak', icon: '🌟', description: 'Maintain an active logging streak for 30 days.', gradient: 'linear-gradient(135deg, #ff007f 0%, #1b64ff 100%)', glow: 'rgba(255, 0, 127, 0.4)' }
 ];
 
 const getBadgeEmoji = (badgeName) => {
   switch (badgeName) {
-    case 'Eco Pioneer': return 'ðŸƒ';
-    case 'Green Commuter': return 'ðŸš²';
-    case 'Plant Power': return 'ðŸŽ';
-    case 'Goal Crusher': return 'ðŸ†';
-    case 'Carbon Champion': return 'ðŸ…';
-    case '7-Day Logging Streak': return 'ðŸ”¥';
-    case '30-Day Logging Streak': return 'ðŸŒŸ';
-    default: return 'â­';
+    case 'Eco Pioneer': return '🍃';
+    case 'Green Commuter': return '🚲';
+    case 'Plant Power': return '🍎';
+    case 'Goal Crusher': return '🏆';
+    case 'Carbon Champion': return '🏅';
+    case '7-Day Logging Streak': return '🔥';
+    case '30-Day Logging Streak': return '🌟';
+    default: return '⭐';
   }
 };
 
@@ -209,7 +209,7 @@ function AnimatedAvatar({ gender, rank, isMini = false }) {
   );
 }
 
-// â”€â”€â”€ 15-Second Cinematic Leaderboard Intro â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── 6-Second JARVIS-Style Cinematic Leaderboard Intro ────────────────────────
 function LeaderboardCinematic({ onComplete }) {
   const canvasRef = React.useRef(null);
   const [skipVisible, setSkipVisible] = useState(true);
@@ -220,655 +220,285 @@ function LeaderboardCinematic({ onComplete }) {
     const ctx = canvas.getContext('2d');
     let animationFrameId;
     let isCancelled = false;
+    let startTime = performance.now();
 
     const resizeCanvas = () => {
-      canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    const DURATION = 15000; // 15 seconds total
-    // Timeline: 0-5s Forest, 5-10s Fly-Through, 10-13s CO2 Rise, 13-15s Title+Reveal
+    const DURATION = 6000; // 6 seconds total
+    
+    // Scene durations
+    const SCENE_1 = 500;   // Darkness -> Logo
+    const SCENE_2 = 1500;  // AI Boot Sequence
+    const SCENE_3 = 3500;  // Hyper-Speed Flythrough
+    const SCENE_4 = 5000;  // Earth Hologram
+    const SCENE_5 = 6000;  // Reveal & Fade out
 
-    const W = () => canvas.width;
-    const H = () => canvas.height;
+    // Particle system for Scene 1 (Darkness & Ambient)
+    const particles = Array.from({ length: 150 }).map(() => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: Math.random() * 2 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.5,
+      speedY: (Math.random() - 0.5) * 0.5,
+      life: Math.random() * Math.PI * 2
+    }));
 
-    // â”€â”€ Seed all entities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    // 4 depth layers of trees
-    const treeLayers = [
-      { depth: 0, count: 6,  baseY: 0.55, scaleRange: [1.8, 2.5],   alpha: 0.25, colors: ['#0a1f0a','#0d240d'] },
-      { depth: 1, count: 10, baseY: 0.60, scaleRange: [1.2, 1.8],   alpha: 0.45, colors: ['#10320f','#0e2d0c'] },
-      { depth: 2, count: 18, baseY: 0.66, scaleRange: [0.7, 1.2],   alpha: 0.70, colors: ['#1a4a18','#156414','#1d5c1a'] },
-      { depth: 3, count: 24, baseY: 0.72, scaleRange: [0.35, 0.65], alpha: 1.0,  colors: ['#27731f','#2e8a25','#1f6b1a','#35a32a'] },
-    ];
-    const trees = [];
-    treeLayers.forEach((layer, li) => {
-      for (let i = 0; i < layer.count; i++) {
-        trees.push({
-          x: (i / layer.count) * 1.3 - 0.15 + Math.random() * 0.05,
-          baseY: layer.baseY + Math.random() * 0.04,
-          scale: layer.scaleRange[0] + Math.random() * (layer.scaleRange[1] - layer.scaleRange[0]),
-          color: layer.colors[Math.floor(Math.random() * layer.colors.length)],
-          darkColor: layer.colors[0],
-          alpha: layer.alpha,
-          depth: li,
-          type: Math.random() > 0.45 ? 'pine' : Math.random() > 0.5 ? 'oak' : 'tall',
-          swayAmp: 0.4 + Math.random() * 0.6,
-          swayFreq: 0.4 + Math.random() * 0.3,
-          swayOff: Math.random() * Math.PI * 2,
-        });
-      }
+    // Hyper-speed nodes for Scene 3
+    const flythroughNodes = Array.from({ length: 200 }).map(() => {
+      return {
+        x: (Math.random() - 0.5) * window.innerWidth * 4,
+        y: (Math.random() - 0.5) * window.innerHeight * 4,
+        z: Math.random() * 2000 + 100, // Depth
+        color: Math.random() > 0.5 ? '#00ff88' : '#00ffff'
+      };
     });
 
-    // Birds
-    const birds = Array.from({ length: 12 }, (_, i) => ({
-      x: Math.random(),
-      y: 0.05 + Math.random() * 0.25,
-      vx: 0.00018 + Math.random() * 0.00022,
-      vy: (Math.random() - 0.5) * 0.00006,
-      wingPhase: Math.random() * Math.PI * 2,
-      wingSpeed: 4 + Math.random() * 3,
-      scale: 0.35 + Math.random() * 0.45,
-      alpha: 0.4 + Math.random() * 0.5,
-      delay: i * 800,
-    }));
+    // Ring system for AI Boot (Scene 2)
+    const rings = [
+      { radius: 100, speed: 0.05, dash: [10, 5], thickness: 2, color: 'rgba(0, 255, 136, 0.8)' },
+      { radius: 140, speed: -0.03, dash: [20, 10, 5, 10], thickness: 1, color: 'rgba(0, 255, 255, 0.6)' },
+      { radius: 180, speed: 0.02, dash: [40, 20], thickness: 3, color: 'rgba(0, 200, 100, 0.4)' },
+      { radius: 250, speed: -0.01, dash: [5, 15], thickness: 1, color: 'rgba(255, 255, 255, 0.2)' }
+    ];
 
-    // Butterflies
-    const butterflies = Array.from({ length: 8 }, (_, i) => ({
-      x: Math.random(),
-      y: 0.35 + Math.random() * 0.35,
-      vx: (Math.random() - 0.5) * 0.00035,
-      vy: (Math.random() - 0.5) * 0.00025,
-      phase: Math.random() * Math.PI * 2,
-      col: [`#ff9ef0`, `#a0ffb0`, `#ffe07a`, `#88eeff`][i % 4],
-      scale: 0.3 + Math.random() * 0.4,
-      delay: i * 600,
-    }));
+    const bootTexts = [
+      "Initializing Global Carbon Matrix...",
+      "Syncing Eco-Nodes...",
+      "Accessing Leaderboard Protocol..."
+    ];
 
-    // Floating leaves (ambient)
-    const leaves = Array.from({ length: 55 }, () => ({
-      x: Math.random(),
-      y: -0.05 + Math.random() * 0.4,
-      vx: (Math.random() - 0.5) * 0.00055,
-      vy: 0.00025 + Math.random() * 0.0004,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.04,
-      swayAmp: 0.008 + Math.random() * 0.012,
-      swayFreq: 0.5 + Math.random() * 0.8,
-      swayOff: Math.random() * Math.PI * 2,
-      size: 4 + Math.random() * 6,
-      col: [`#39d16b`, `#5fe87a`, `#2ecc54`, `#a8e063`, `#7fdb6a`][Math.floor(Math.random() * 5)],
-      alpha: 0.5 + Math.random() * 0.5,
-    }));
-
-    // Green glow particles
-    const glowParticles = Array.from({ length: 60 }, () => ({
-      x: Math.random(),
-      y: 0.4 + Math.random() * 0.6,
-      vy: -(0.00025 + Math.random() * 0.0004),
-      size: 1.5 + Math.random() * 3,
-      alpha: 0,
-      maxAlpha: 0.3 + Math.random() * 0.5,
-      fadeIn: Math.random(),
-      fadeOut: Math.random(),
-      life: 0,
-      lifeSpeed: 0.003 + Math.random() * 0.004,
-    }));
-
-    // COâ‚‚ particles (rise in scene 3, then swirl to center in scene 4)
-    const co2Count = 280;
-    const co2 = Array.from({ length: co2Count }, (_, i) => ({
-      x: Math.random(),
-      y: 0.7 + Math.random() * 0.4,
-      vx: (Math.random() - 0.5) * 0.0006,
-      vy: -(0.0006 + Math.random() * 0.001),
-      size: 3 + Math.random() * 8,
-      alpha: 0,
-      maxAlpha: 0.2 + Math.random() * 0.4,
-      delay: Math.random() * 2000,      // staggered start within scene 3
-      col: Math.random() > 0.5 ? `160,165,180` : `130,140,155`,
-      blur: 2 + Math.random() * 5,
-      targetAngle: (i / co2Count) * Math.PI * 2,  // for spiral to center
-      targetR: 0.01 + Math.random() * 0.08,
-    }));
-
-    // Sparkle particles for title reveal
-    const sparkles = Array.from({ length: 80 }, () => ({
-      x: 0.3 + Math.random() * 0.4,
-      y: 0.4 + Math.random() * 0.2,
-      vx: (Math.random() - 0.5) * 0.0012,
-      vy: (Math.random() - 0.5) * 0.001,
-      size: 1 + Math.random() * 3,
-      alpha: 0,
-      col: [`0,240,255`, `100,255,150`, `255,255,180`, `180,100,255`][Math.floor(Math.random() * 4)],
-      twinkleSpeed: 3 + Math.random() * 5,
-      phase: Math.random() * Math.PI * 2,
-    }));
-
-    // â”€â”€ Drawing helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    const drawPineTree = (x, y, sc, col, darkCol, wind) => {
-      const bw = 5 * sc, bh = 22 * sc;
-      ctx.fillStyle = '#4a3222';
-      ctx.fillRect(x - bw / 2, y - bh * 0.3, bw, bh);
-      [[0, -120, 22], [0, -80, 29], [0, -45, 36]].forEach(([ox, ty, hw]) => {
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        const wx = wind * sc * 0.3;
-        ctx.moveTo(x + wx, y + ty * sc);
-        ctx.lineTo(x + hw * sc + wx * 0.6, y + (ty + 55) * sc);
-        ctx.lineTo(x - hw * sc + wx * 0.4, y + (ty + 55) * sc);
-        ctx.closePath();
-        ctx.fill();
-      });
-    };
-
-    const drawOakTree = (x, y, sc, col, wind) => {
-      ctx.fillStyle = '#4a3222';
-      ctx.fillRect(x - 5 * sc, y - 30 * sc, 10 * sc, 40 * sc);
-      const offsets = [[0, -75, 38], [-20, -58, 30], [20, -58, 30], [-10, -45, 25], [10, -45, 25]];
-      offsets.forEach(([ox, oy, r]) => {
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(x + ox * sc + wind * sc * 0.2, y + oy * sc, r * sc, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    const drawTallTree = (x, y, sc, col, wind) => {
-      ctx.fillStyle = '#3a2b1d';
-      ctx.fillRect(x - 4 * sc, y - 25 * sc, 8 * sc, 35 * sc);
-      [[0, -110, 16], [0, -90, 20], [0, -68, 25], [0, -46, 30]].forEach(([ox, ty, hw]) => {
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        const wx = wind * sc * 0.25;
-        ctx.moveTo(x + wx, y + ty * sc);
-        ctx.lineTo(x + hw * sc + wx * 0.5, y + (ty + 45) * sc);
-        ctx.lineTo(x - hw * sc + wx * 0.3, y + (ty + 45) * sc);
-        ctx.closePath();
-        ctx.fill();
-      });
-    };
-
-    const drawBird = (bx, by, phase, sc, alpha) => {
-      const wing = Math.sin(phase) * 12 * sc;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = '#c8e8ff';
-      ctx.lineWidth = 1.5 * sc;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(bx - 14 * sc, by - wing);
-      ctx.quadraticCurveTo(bx - 7 * sc, by, bx, by);
-      ctx.quadraticCurveTo(bx + 7 * sc, by, bx + 14 * sc, by - wing);
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    const drawButterfly = (bx, by, phase, col, sc, alpha) => {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      const flap = Math.sin(phase * 6) * 10 * sc;
-      ctx.fillStyle = col;
-      // Left wings
-      ctx.beginPath();
-      ctx.ellipse(bx - 8 * sc, by, 8 * sc, (4 + Math.abs(flap / 10 * 6)) * sc, -0.4, 0, Math.PI * 2);
-      ctx.globalAlpha = alpha * 0.85;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(bx + 8 * sc, by, 8 * sc, (4 + Math.abs(flap / 10 * 6)) * sc, 0.4, 0, Math.PI * 2);
-      ctx.fill();
-      // Body
-      ctx.fillStyle = '#222';
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.ellipse(bx, by, 2 * sc, 5 * sc, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    };
-
-    const drawLeaf = (lx, ly, rot, size, col, alpha) => {
-      ctx.save();
-      ctx.translate(lx, ly);
-      ctx.rotate(rot);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, size, size * 0.45, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // Vein
-      ctx.strokeStyle = 'rgba(0,80,20,0.4)';
-      ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      ctx.moveTo(-size * 0.8, 0);
-      ctx.lineTo(size * 0.8, 0);
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    const easeInOut = (t) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    const lerp = (a, b, t) => a + (b - a) * t;
-
-    // Scene progress helpers
-    // S1: 0-5s (0.0-0.333), S2: 5-10s (0.333-0.667), S3: 10-13s (0.667-0.867), S4: 13-15s (0.867-1.0)
-    const S1_END = 5000 / DURATION;
-    const S2_END = 10000 / DURATION;
-    const S3_END = 13000 / DURATION;
-
-    let startTime = null;
-    let camX = 0.5, camY = 0;   // Normalized camera offset
-
-    const render = (timestamp) => {
+    const render = (time) => {
       if (isCancelled) return;
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const progress = clamp(elapsed / DURATION, 0, 1);
-      const w = W(), h = H();
-
-      if (elapsed >= DURATION) {
-        onComplete();
-        return;
-      }
-
-      ctx.clearRect(0, 0, w, h);
-
-      // â”€â”€ Scene progress fractions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      const s1p = clamp(progress / S1_END, 0, 1);         // 0â†’1 during S1
-      const s2p = clamp((progress - S1_END) / (S2_END - S1_END), 0, 1); // 0â†’1 during S2
-      const s3p = clamp((progress - S2_END) / (S3_END - S2_END), 0, 1); // 0â†’1 during S3
-      const s4p = clamp((progress - S3_END) / (1 - S3_END), 0, 1);      // 0â†’1 during S4
-
-      // â”€â”€ Sky gradient â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      const skyAlpha = progress < S3_END ? 1 : clamp(1 - (s4p - 0.5) / 0.5, 0, 1);
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      if (progress < S2_END) {
-        // Dawn sky - deep indigo to teal
-        const dawn = progress < S1_END ? s1p * 0.6 : 0.6 + s2p * 0.4;
-        const r = Math.round(lerp(4, 8, dawn));
-        const g = Math.round(lerp(20, 35, dawn));
-        const b = Math.round(lerp(45, 60, dawn));
-        skyGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${skyAlpha})`);
-        skyGrad.addColorStop(0.45, `rgba(2, 18, 28, ${skyAlpha})`);
-        skyGrad.addColorStop(1, `rgba(1, 10, 8, ${skyAlpha})`);
-      } else {
-        skyGrad.addColorStop(0, `rgba(2, 8, 25, ${skyAlpha})`);
-        skyGrad.addColorStop(1, `rgba(0, 5, 10, ${skyAlpha})`);
-      }
-      ctx.fillStyle = skyGrad;
+      const elapsed = time - startTime;
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      
+      // Clear background
+      ctx.fillStyle = '#020205';
       ctx.fillRect(0, 0, w, h);
 
-      // Stars (visible at start, fade with dawn)
-      if (progress < S1_END * 0.7) {
-        const starFade = clamp(1 - s1p / 0.7, 0, 1);
-        ctx.fillStyle = `rgba(200,220,255,${0.6 * starFade})`;
-        for (let si = 0; si < 60; si++) {
-          const sx = ((si * 137.5) % 1) * w;
-          const sy = ((si * 73.1) % 0.35) * h;
-          const ss = 0.8 + ((si * 19) % 1) * 1.2;
+      // --- SCENE 1: Darkness & Particles (0 - 0.5s and fades through) ---
+      if (elapsed < SCENE_2) {
+        let alpha = Math.min(1, elapsed / 500);
+        ctx.globalAlpha = alpha;
+        
+        // Draw Particles
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.life += 0.05;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+          
           ctx.beginPath();
-          ctx.arc(sx, sy, ss, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 255, 136, ${Math.abs(Math.sin(p.life)) * 0.8})`;
           ctx.fill();
-        }
-      }
-
-      // Sun rays (morning)
-      const sunAlpha = progress < S1_END ? s1p * 0.18 : progress < S2_END ? 0.18 + s2p * 0.12 : 0.3 * clamp(1 - s4p, 0, 1);
-      const sunX = w * 0.72, sunY = h * 0.22;
-      if (sunAlpha > 0.01) {
-        for (let ri = 0; ri < 10; ri++) {
-          const angle = (ri / 10) * Math.PI * 2;
-          const rayLen = h * (0.65 + ri * 0.05);
-          const rayGrad = ctx.createLinearGradient(sunX, sunY,
-            sunX + Math.cos(angle) * rayLen, sunY + Math.sin(angle) * rayLen);
-          rayGrad.addColorStop(0, `rgba(255, 240, 180, ${sunAlpha * 0.9})`);
-          rayGrad.addColorStop(1, `rgba(255, 240, 180, 0)`);
-          ctx.fillStyle = rayGrad;
-          ctx.save();
-          ctx.translate(sunX, sunY);
-          ctx.rotate(angle);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(-6, rayLen);
-          ctx.lineTo(6, rayLen);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        }
-        // Sun disk
-        const radGrad = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, 50);
-        radGrad.addColorStop(0, `rgba(255,255,220,${sunAlpha * 3})`);
-        radGrad.addColorStop(0.4, `rgba(255,220,120,${sunAlpha * 1.5})`);
-        radGrad.addColorStop(1, `rgba(255,200,80,0)`);
-        ctx.fillStyle = radGrad;
-        ctx.beginPath();
-        ctx.arc(sunX, sunY, 50, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // â”€â”€ Camera movement (Scene 2 fly-through) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      if (progress >= S1_END && progress < S2_END) {
-        const flyEase = easeInOut(s2p);
-        camX = lerp(0, -0.18, flyEase);
-        camY = lerp(0, 0.06, flyEase);
-      } else if (progress >= S2_END) {
-        camX = lerp(-0.18, 0, clamp(s3p, 0, 1));
-        camY = lerp(0.06, 0, clamp(s3p, 0, 1));
-      }
-
-      // â”€â”€ Trees with parallax â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      const forestAlpha = progress < S3_END ? 1 : clamp(1 - (s4p - 0.3) / 0.7, 0, 1);
-      if (forestAlpha > 0.01) {
-        [...trees].sort((a, b) => a.depth - b.depth).forEach(tree => {
-          const parallaxStrength = [0.08, 0.2, 0.45, 0.8][tree.depth];
-          const wind = Math.sin(elapsed * 0.001 * tree.swayFreq + tree.swayOff) * tree.swayAmp;
-          const tx = (tree.x + camX * parallaxStrength) * w + wind * w * 0.003;
-          const ty = (tree.baseY + camY * parallaxStrength * 0.4) * h;
-          const sc = tree.scale * (h / 600);
-
-          ctx.globalAlpha = tree.alpha * forestAlpha;
-          if (tree.type === 'pine') drawPineTree(tx, ty, sc, tree.color, tree.darkColor, wind);
-          else if (tree.type === 'oak') drawOakTree(tx, ty, sc, tree.color, wind);
-          else drawTallTree(tx, ty, sc, tree.color, wind);
-          ctx.globalAlpha = 1;
-        });
-      }
-
-      // â”€â”€ Ground / grass â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      if (forestAlpha > 0.01) {
-        const groundGrad = ctx.createLinearGradient(0, h * 0.72, 0, h);
-        groundGrad.addColorStop(0, `rgba(10, 35, 10, ${0.9 * forestAlpha})`);
-        groundGrad.addColorStop(0.5, `rgba(5, 20, 5, ${0.95 * forestAlpha})`);
-        groundGrad.addColorStop(1, `rgba(2, 10, 2, ${forestAlpha})`);
-        ctx.fillStyle = groundGrad;
-        ctx.fillRect(0, h * 0.72, w, h * 0.28);
-
-        // Grass tufts
-        ctx.strokeStyle = `rgba(40, 120, 30, ${0.6 * forestAlpha})`;
-        ctx.lineWidth = 1;
-        for (let gi = 0; gi < 60; gi++) {
-          const gx = (gi / 60) * w + Math.sin(gi * 1.7) * 12;
-          const gy = h * (0.72 + Math.sin(gi * 2.3) * 0.04);
-          const gh = 6 + Math.sin(gi * 3.1) * 4;
-          const gw = Math.sin(elapsed * 0.001 + gi * 0.5) * 3;
-          ctx.beginPath();
-          ctx.moveTo(gx, gy);
-          ctx.quadraticCurveTo(gx + gw, gy - gh * 0.5, gx + gw * 1.5, gy - gh);
-          ctx.stroke();
-        }
-      }
-
-      // â”€â”€ Morning fog â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      const fogStrength = progress < S1_END ? 0.12 + s1p * 0.08 : progress < S2_END ? 0.2 - s2p * 0.1 : 0.1;
-      if (fogStrength > 0.01 && forestAlpha > 0.01) {
-        const fogGrad = ctx.createLinearGradient(0, h * 0.55, 0, h * 0.75);
-        fogGrad.addColorStop(0, `rgba(100, 180, 140, 0)`);
-        fogGrad.addColorStop(0.5, `rgba(60, 140, 100, ${fogStrength * forestAlpha})`);
-        fogGrad.addColorStop(1, `rgba(20, 60, 40, 0)`);
-        ctx.fillStyle = fogGrad;
-        ctx.fillRect(0, h * 0.55, w, h * 0.25);
-      }
-
-      // â”€â”€ Birds â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      birds.forEach(b => {
-        if (elapsed < b.delay) return;
-        const bAlpha = clamp((elapsed - b.delay) / 1500, 0, 1) * b.alpha * forestAlpha;
-        if (bAlpha < 0.01) return;
-        b.wingPhase += b.wingSpeed * 0.016;
-        b.x += b.vx;
-        b.y += b.vy + Math.sin(b.wingPhase * 0.3) * 0.00005;
-        if (b.x > 1.1) b.x = -0.1;
-        if (b.y < 0.02) { b.vy = Math.abs(b.vy); }
-        if (b.y > 0.4) { b.vy = -Math.abs(b.vy); }
-        drawBird(b.x * w, b.y * h, b.wingPhase, b.scale, bAlpha);
-      });
-
-      // â”€â”€ Butterflies â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      butterflies.forEach(bf => {
-        if (elapsed < bf.delay) return;
-        const bfAlpha = clamp((elapsed - bf.delay) / 1000, 0, 1) * 0.7 * forestAlpha;
-        if (bfAlpha < 0.01) return;
-        bf.phase += 0.016;
-        bf.x += bf.vx + Math.sin(bf.phase * 0.8) * 0.0004;
-        bf.y += bf.vy + Math.cos(bf.phase * 0.6) * 0.0003;
-        if (bf.x < 0 || bf.x > 1) bf.vx *= -1;
-        if (bf.y < 0.2 || bf.y > 0.75) bf.vy *= -1;
-        drawButterfly(bf.x * w, bf.y * h, bf.phase, bf.col, bf.scale, bfAlpha);
-      });
-
-      // â”€â”€ Floating leaves â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      leaves.forEach(l => {
-        l.rot += l.rotSpeed;
-        const sway = Math.sin(elapsed * 0.001 * l.swayFreq + l.swayOff) * l.swayAmp;
-        l.x += l.vx + sway * 0.001;
-        l.y += l.vy;
-        if (l.y > 1.1) { l.y = -0.05; l.x = Math.random(); }
-        if (l.x < -0.05 || l.x > 1.05) l.vx *= -1;
-        drawLeaf(l.x * w, l.y * h, l.rot, l.size, l.col, l.alpha * forestAlpha);
-      });
-
-      // â”€â”€ Green glow particles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      glowParticles.forEach(p => {
-        p.life += p.lifeSpeed;
-        if (p.life >= 1) { p.life = 0; p.x = Math.random(); p.y = 0.5 + Math.random() * 0.5; }
-        const lifeAlpha = p.life < p.fadeIn ? p.life / p.fadeIn : p.life < p.fadeOut ? 1 : (1 - p.life) / (1 - p.fadeOut);
-        p.alpha = p.maxAlpha * lifeAlpha * forestAlpha;
-        if (p.alpha < 0.01) return;
-        p.y += p.vy;
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.shadowColor = '#39ff14';
-        ctx.shadowBlur = p.size * 3;
-        ctx.fillStyle = '#39ff14';
-        ctx.beginPath();
-        ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      // â”€â”€ COâ‚‚ Particles (Scene 3 + swirl in Scene 4) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      if (progress >= S2_END) {
-        const co2Elapsed = elapsed - S2_END * DURATION;
-        co2.forEach(p => {
-          if (co2Elapsed < p.delay) return;
-          const pElapsed = co2Elapsed - p.delay;
-          const pProgress = clamp(pElapsed / (S3_END * DURATION - S2_END * DURATION - p.delay), 0, 2);
-
-          // Rise phase (s3) vs swirl phase (s4)
-          if (progress < S3_END) {
-            const riseT = clamp(pElapsed / 3000, 0, 1);
-            p.alpha = Math.min(p.maxAlpha, p.alpha + 0.005);
-            p.y -= p.vy;
-            p.x += p.vx + Math.sin(pElapsed * 0.001) * 0.0003;
-            if (p.y < -0.1) p.y = 1.1;
-          } else {
-            // Swirl to center
-            const swirlT = easeInOut(clamp(s4p * 2, 0, 1));
-            const cx = 0.5, cy = 0.48;
-            const angle = p.targetAngle + s4p * Math.PI * 3;
-            const r = lerp(p.targetR + 0.3, 0, swirlT);
-            p.x = cx + Math.cos(angle) * r;
-            p.y = cy + Math.sin(angle) * r * 0.5;
-            p.alpha = p.maxAlpha * clamp(1 - swirlT * 1.4, 0, 1);
-          }
-
-          if (p.alpha < 0.01) return;
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.filter = `blur(${p.blur}px)`;
-          ctx.fillStyle = `rgba(${p.col}, 1)`;
-          ctx.beginPath();
-          ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.filter = 'none';
-          ctx.restore();
-        });
-      }
-
-      // â”€â”€ Title Reveal (Scene 4) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      if (progress >= S3_END) {
-        const titleFade = clamp((s4p - 0.1) / 0.5, 0, 1);
-
-        // Sparkles
-        sparkles.forEach(sp => {
-          sp.phase += sp.twinkleSpeed * 0.016;
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          if (sp.x < 0.2 || sp.x > 0.8) sp.vx *= -1;
-          if (sp.y < 0.35 || sp.y > 0.65) sp.vy *= -1;
-          const twinkle = (Math.sin(sp.phase) + 1) * 0.5;
-          const sparkAlpha = twinkle * titleFade * 0.8;
-          if (sparkAlpha < 0.01) return;
-          ctx.save();
-          ctx.globalAlpha = sparkAlpha;
-          ctx.shadowColor = `rgba(${sp.col}, 1)`;
-          ctx.shadowBlur = sp.size * 4;
-          ctx.fillStyle = `rgba(${sp.col}, 1)`;
-          ctx.beginPath();
-          ctx.arc(sp.x * w, sp.y * h, sp.size * twinkle, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
         });
 
-        // Light rays around title
-        if (titleFade > 0.1) {
-          const cx2 = w * 0.5, cy2 = h * 0.46;
-          for (let ri = 0; ri < 8; ri++) {
-            const angle = (ri / 8) * Math.PI * 2 + elapsed * 0.0003;
-            const rayGrad2 = ctx.createLinearGradient(cx2, cy2,
-              cx2 + Math.cos(angle) * w * 0.45, cy2 + Math.sin(angle) * h * 0.35);
-            rayGrad2.addColorStop(0, `rgba(0, 240, 100, ${0.12 * titleFade})`);
-            rayGrad2.addColorStop(1, `rgba(0, 240, 100, 0)`);
-            ctx.fillStyle = rayGrad2;
-            ctx.save();
-            ctx.translate(cx2, cy2);
-            ctx.rotate(angle);
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(-10, h * 0.4);
-            ctx.lineTo(10, h * 0.4);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-          }
-        }
-
-        // "COMMUNITY ECO" subtitle
-        const subtitleY = h * 0.42;
-        ctx.save();
-        ctx.globalAlpha = titleFade;
+        // Logo
+        ctx.font = 'bold 48px "Outfit", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = `700 ${clamp(w * 0.018, 12, 22)}px "Outfit", sans-serif`;
-        ctx.letterSpacing = `${w * 0.008}px`;
-        ctx.fillStyle = `rgba(180, 255, 200, ${titleFade})`;
-        ctx.shadowColor = 'rgba(0, 255, 120, 0.6)';
+        ctx.shadowColor = '#00ff88';
         ctx.shadowBlur = 20;
-        ctx.fillText('ðŸŒ¿  C O M M U N I T Y   E C O', w * 0.5, subtitleY);
-        ctx.restore();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText("CarbonTrack", cx, cy);
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
 
-        // "LEADERBOARD" main title
-        const mainY = h * 0.50;
-        const titleSize = clamp(w * 0.055, 28, 72);
-        // Glow layers
-        for (let gi = 4; gi >= 0; gi--) {
+      // --- SCENE 2: AI Boot Sequence (0.5s - 1.5s) ---
+      if (elapsed >= 500 && elapsed < SCENE_3) {
+        let bootProgress = (elapsed - 500) / 1000; // 0 to 1
+        
+        // Draw Rings
+        rings.forEach((ring, i) => {
           ctx.save();
-          ctx.globalAlpha = (0.15 - gi * 0.02) * titleFade;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = `900 ${titleSize}px "Outfit", sans-serif`;
-          ctx.shadowColor = gi === 0 ? 'rgba(0, 240, 255, 1)' : 'rgba(0, 200, 100, 0.5)';
-          ctx.shadowBlur = 10 + gi * 20;
-          ctx.fillStyle = `rgba(0, 240, 255, 1)`;
-          ctx.fillText('LEADERBOARD', w * 0.5, mainY);
-          ctx.restore();
-        }
-        ctx.save();
-        ctx.globalAlpha = titleFade;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = `900 ${titleSize}px "Outfit", sans-serif`;
-        // Holographic gradient text
-        const textGrad = ctx.createLinearGradient(w * 0.2, mainY - titleSize, w * 0.8, mainY + titleSize);
-        textGrad.addColorStop(0, '#00f0ff');
-        textGrad.addColorStop(0.3, '#80ffcc');
-        textGrad.addColorStop(0.5, '#ffffff');
-        textGrad.addColorStop(0.7, '#80ffcc');
-        textGrad.addColorStop(1, '#00f0ff');
-        ctx.fillStyle = textGrad;
-        ctx.shadowColor = 'rgba(0,240,255,0.9)';
-        ctx.shadowBlur = 35;
-        ctx.fillText('LEADERBOARD', w * 0.5, mainY);
-        ctx.restore();
-
-        // Tagline
-        if (titleFade > 0.5) {
-          const tagAlpha = clamp((titleFade - 0.5) / 0.5, 0, 1);
-          ctx.save();
-          ctx.globalAlpha = tagAlpha * 0.75;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = `400 ${clamp(w * 0.013, 11, 16)}px "Outfit", sans-serif`;
-          ctx.fillStyle = '#a0ffc0';
-          ctx.fillText('Rankings of your eco community â€” powered by real sustainability data', w * 0.5, h * 0.58);
-          ctx.restore();
-        }
-
-        // Glassmorphism panel behind title
-        if (titleFade > 0.2) {
-          const panelW = w * 0.55, panelH = h * 0.22;
-          const panelX = (w - panelW) / 2, panelY = h * 0.38;
-          ctx.save();
-          ctx.globalAlpha = clamp(titleFade - 0.2, 0, 1) * 0.18;
-          ctx.fillStyle = 'rgba(0, 60, 40, 0.9)';
-          const borderRadius = 20;
+          ctx.translate(cx, cy);
+          ctx.rotate((time * ring.speed * 0.01) + (i * Math.PI / 4));
           ctx.beginPath();
-          ctx.roundRect(panelX, panelY, panelW, panelH, borderRadius);
-          ctx.fill();
-          ctx.globalAlpha = clamp(titleFade - 0.2, 0, 1) * 0.4;
-          ctx.strokeStyle = 'rgba(0,240,120,0.5)';
-          ctx.lineWidth = 1.5;
+          ctx.arc(0, 0, ring.radius + (Math.sin(time * 0.005) * 5), 0, Math.PI * 2);
+          ctx.strokeStyle = ring.color;
+          ctx.lineWidth = ring.thickness;
+          ctx.setLineDash(ring.dash);
           ctx.stroke();
           ctx.restore();
+        });
+
+        // Scanning lines
+        ctx.fillStyle = 'rgba(0, 255, 136, 0.05)';
+        ctx.fillRect(0, (time * 0.5) % h, w, 4);
+
+        // Boot Text
+        let textIndex = Math.min(2, Math.floor(bootProgress * 3));
+        ctx.font = '16px "Courier New", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00ff88';
+        ctx.fillText(bootTexts[textIndex], cx, cy + 80);
+      }
+
+      // --- SCENE 3: Hyper-Speed Flythrough (1.5s - 3.5s) ---
+      if (elapsed >= SCENE_2 && elapsed < SCENE_4) {
+        let flyProgress = (elapsed - SCENE_2) / (SCENE_4 - SCENE_2); // 0 to 1
+        let speed = 20 + Math.pow(flyProgress, 2) * 80; // Accelerates
+        
+        ctx.fillStyle = 'rgba(2, 2, 5, 0.4)'; // Motion blur effect
+        ctx.fillRect(0, 0, w, h);
+
+        flythroughNodes.forEach(node => {
+          node.z -= speed;
+          if (node.z <= 0) {
+            node.z = 2000;
+            node.x = (Math.random() - 0.5) * w * 4;
+            node.y = (Math.random() - 0.5) * h * 4;
+          }
+
+          let scale = 1000 / node.z;
+          let px = cx + node.x * scale;
+          let py = cy + node.y * scale;
+
+          if (px > 0 && px < w && py > 0 && py < h) {
+            ctx.beginPath();
+            let size = Math.max(0.5, 5 * scale);
+            ctx.arc(px, py, size, 0, Math.PI * 2);
+            ctx.fillStyle = node.color;
+            ctx.fill();
+            
+            // Draw connecting roots randomly
+            if (Math.random() > 0.9) {
+               ctx.beginPath();
+               ctx.moveTo(px, py);
+               ctx.lineTo(px + (Math.random()-0.5)*50*scale, py + (Math.random()-0.5)*50*scale);
+               ctx.strokeStyle = `rgba(0, 255, 136, ${Math.min(1, scale * 0.5)})`;
+               ctx.lineWidth = 1;
+               ctx.stroke();
+            }
+          }
+        });
+        
+        // HUD Overlay during flythrough
+        ctx.font = '14px "Courier New", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(0, 255, 255, 0.7)';
+        ctx.fillText(`VELOCITY: ${Math.floor(speed * 1000)} km/s`, 40, h - 40);
+        ctx.fillText(`NODES SYNCED: ${Math.floor(flyProgress * 145920)}`, 40, h - 20);
+      }
+
+      // --- SCENE 4: Earth Hologram (3.5s - 5.0s) ---
+      if (elapsed >= SCENE_3 && elapsed < SCENE_5) {
+        let earthProgress = (elapsed - SCENE_3) / (SCENE_4 - SCENE_3); // 0 to 1
+        
+        // Clear screen with a slight fade
+        ctx.fillStyle = 'rgba(2, 2, 5, 0.8)';
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw Earth wireframe/hologram
+        ctx.save();
+        ctx.translate(cx, cy);
+        
+        // Scale earth in
+        let earthScale = Math.min(1, earthProgress * 2);
+        ctx.scale(earthScale, earthScale);
+        
+        let earthRadius = Math.min(w, h) * 0.25;
+        
+        // Outer glow
+        ctx.beginPath();
+        ctx.arc(0, 0, earthRadius + 10, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 150, 255, 0.1)';
+        ctx.fill();
+
+        // Wireframe globe
+        ctx.strokeStyle = 'rgba(0, 255, 136, 0.4)';
+        ctx.lineWidth = 1;
+        
+        // Latitudes
+        for (let i = -earthRadius; i < earthRadius; i += 20) {
+            ctx.beginPath();
+            ctx.ellipse(0, i, Math.sqrt(earthRadius*earthRadius - i*i), Math.sqrt(earthRadius*earthRadius - i*i) * 0.3, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        // Longitudes
+        for (let i = 0; i < Math.PI; i += Math.PI / 6) {
+            ctx.beginPath();
+            let rot = (time * 0.001) + i; // Rotation
+            ctx.ellipse(0, 0, earthRadius * Math.abs(Math.cos(rot)), earthRadius, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        // Glowing nodes on Earth
+        for (let i = 0; i < 20; i++) {
+            let angle = (time * 0.001) + i * 1.5;
+            let nx = Math.cos(angle) * earthRadius * 0.8 * Math.sin(i);
+            let ny = Math.sin(i) * earthRadius * 0.8;
+            ctx.beginPath();
+            ctx.arc(nx, ny, 3 + Math.random()*2, 0, Math.PI * 2);
+            ctx.fillStyle = '#00ffff';
+            ctx.fill();
+            ctx.shadowColor = '#00ffff';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        ctx.restore();
+      }
+
+      // --- SCENE 5: Reveal & Flash (5.0s - 6.0s) ---
+      if (elapsed >= SCENE_4) {
+        let revealProgress = (elapsed - SCENE_4) / (SCENE_5 - SCENE_4); // 0 to 1
+        
+        // Flash of white light at exactly 5.0s
+        if (revealProgress < 0.2) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${1 - revealProgress * 5})`;
+            ctx.fillRect(0, 0, w, h);
+        } else {
+            // Dark background fading into actual app
+            ctx.fillStyle = `rgba(2, 2, 5, ${1 - revealProgress})`;
+            ctx.fillRect(0, 0, w, h);
+            
+            ctx.globalAlpha = 1 - revealProgress; // Fade out text
+            ctx.font = `bold ${Math.max(20, w * 0.03)}px "Outfit", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#00ff88';
+            ctx.shadowColor = '#00ff88';
+            ctx.shadowBlur = 15;
+            ctx.fillText("Together We Grow a Greener Future", cx, cy);
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = 1;
         }
       }
 
-      // â”€â”€ Progress bar at bottom â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      const pbW = w * 0.3, pbH = 3;
+      // Progress bar at bottom
+      const pbW = w * 0.3, pbH = 2;
       const pbX = (w - pbW) / 2, pbY = h - 20;
       ctx.fillStyle = 'rgba(255,255,255,0.1)';
-      ctx.beginPath();
-      ctx.roundRect(pbX, pbY, pbW, pbH, 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(0,240,180,0.6)';
-      ctx.beginPath();
-      ctx.roundRect(pbX, pbY, pbW * progress, pbH, 2);
-      ctx.fill();
+      ctx.fillRect(pbX, pbY, pbW, pbH);
+      ctx.fillStyle = '#00ff88';
+      ctx.fillRect(pbX, pbY, pbW * Math.min(1, elapsed / DURATION), pbH);
 
-      // Scene label
-      const sceneLabel = progress < S1_END ? 'ðŸŒ¿ Living Eco Forest'
-        : progress < S2_END ? 'ðŸŽ¥ Camera Fly-through'
-        : progress < S3_END ? 'ðŸ’¨ Carbon Transformation'
-        : 'âœ¨ Community Eco Leaderboard';
-      ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.textAlign = 'center';
-      ctx.font = `400 ${clamp(w * 0.011, 9, 13)}px "Outfit", sans-serif`;
-      ctx.fillStyle = '#a0ffcc';
-      ctx.fillText(sceneLabel, w * 0.5, h - 32);
-      ctx.restore();
-
-      // â”€â”€ Final fade-out before handing off â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-      if (progress > 0.93) {
-        const fadeOut = clamp((progress - 0.93) / 0.07, 0, 1);
-        ctx.fillStyle = `rgba(0,5,10,${fadeOut})`;
-        ctx.fillRect(0, 0, w, h);
+      if (elapsed < DURATION) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        if (!isCancelled) {
+          onComplete();
+        }
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    requestAnimationFrame(render);
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       isCancelled = true;
@@ -881,7 +511,7 @@ function LeaderboardCinematic({ onComplete }) {
     <div className="leaderboard-cinematic-container">
       {skipVisible && (
         <button className="cinematic-skip-btn" onClick={onComplete}>
-          Skip Intro â©
+          Skip Intro ⏩
         </button>
       )}
       <canvas ref={canvasRef} className="leaderboard-cinematic-canvas" />
@@ -889,6 +519,7 @@ function LeaderboardCinematic({ onComplete }) {
     </div>
   );
 }
+
 export default function App() {
   // Auth state
   const [token, setToken] = useState(localStorage.getItem('token') || '');
@@ -918,7 +549,7 @@ export default function App() {
     }
   }, [isLightMode]);
 
-  // â”€â”€ Initialize Google Identity Services â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Initialize Google Identity Services ────────────────────────────────────
   useEffect(() => {
     const initGsi = () => {
       if (window.google && window.google.accounts) {
@@ -1006,7 +637,7 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState([
     {
       sender: 'bot',
-      text: "ðŸ‘‹ **Hi! I'm CarbonTrack AI**, your personal sustainability assistant.\n\nI am connected directly to your live carbon footprint database. I can answer **any sustainability question**, general knowledge topics, global warming science, or provide custom reduction plans tailored to your tracked footprint.\n\n### Ask me anything or select a prompt below:\nâ€¢ *\"Why is my food emission high?\"*\nâ€¢ *\"Explain global warming\"*\nâ€¢ *\"Suggest a weekly carbon reduction plan\"*\nâ€¢ *\"Compare me with the community\"*",
+      text: "👋 **Hi! I'm CarbonTrack AI**, your personal sustainability assistant.\n\nI am connected directly to your live carbon footprint database. I can answer **any sustainability question**, general knowledge topics, global warming science, or provide custom reduction plans tailored to your tracked footprint.\n\n### Ask me anything or select a prompt below:\n• *\"Why is my food emission high?\"*\n• *\"Explain global warming\"*\n• *\"Suggest a weekly carbon reduction plan\"*\n• *\"Compare me with the community\"*",
       timestamp: '12:00 PM'
     }
   ]);
@@ -1019,7 +650,7 @@ export default function App() {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chatMessages, isTyping]);
 
-  // â”€â”€ Backend Health Verification & Safety Guards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Backend Health Verification & Safety Guards ────────────────────────────
   const checkBackendHealth = async () => {
     try {
       const res = await fetch(`${API_BASE}/auth/health`);
@@ -1335,7 +966,7 @@ export default function App() {
     }
   };
 
-  // â”€â”€ Formatted Markdown Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Formatted Markdown Component ─────────────────────────────
   const FormattedText = ({ text }) => {
     if (!text) return null;
     const lines = text.split('\n');
@@ -1348,7 +979,7 @@ export default function App() {
             return <h2 key={lIdx} style={{ fontSize: '1.2rem', margin: '10px 0 6px 0', color: 'var(--color-cyan)', fontFamily: 'var(--font-display)' }}>{line.replace('## ', '')}</h2>;
           } else if (line.startsWith('# ')) {
             return <h1 key={lIdx} style={{ fontSize: '1.35rem', margin: '12px 0 8px 0', color: 'var(--color-cyan)', fontFamily: 'var(--font-display)' }}>{line.replace('# ', '')}</h1>;
-          } else if (line.startsWith('â€¢ ') || line.startsWith('- ')) {
+          } else if (line.startsWith('• ') || line.startsWith('- ')) {
             return <li key={lIdx} style={{ marginLeft: '16px', marginBottom: '4px', lineHeight: '1.5' }}>{renderInlineFormatting(line.substring(2))}</li>;
           } else if (/^\d+\.\s/.test(line)) {
             return <li key={lIdx} style={{ marginLeft: '16px', marginBottom: '4px', listStyleType: 'decimal', lineHeight: '1.5' }}>{renderInlineFormatting(line.replace(/^\d+\.\s/, ''))}</li>;
@@ -1375,7 +1006,7 @@ export default function App() {
     });
   };
 
-  // â”€â”€ AI Chatbot Engine & Streaming Handler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── AI Chatbot Engine & Streaming Handler ──────────────────────────────────
   const handleSendChatMessage = async (messageText) => {
     const textToSend = messageText || chatInput;
     if (!textToSend.trim() || isTyping) return;
@@ -1457,81 +1088,81 @@ export default function App() {
     const userRank = currentSummary?.benchmarking?.userRank || 3;
 
     if (q.includes('food') || q.includes('meat') || q.includes('diet')) {
-      return `### ðŸ– Food Emission Analysis\n\nAccording to your live CarbonTrack database records:\n\nâ€¢ **Logged Food Impact:** ${foodAmt} kg COâ‚‚e (${foodPct}% of your total footprint).\nâ€¢ **Primary Drivers:** Meat consumption (beef/lamb ~27kg/kg emission coefficient), food waste, and non-local produce.\n\n### Recommended Actions:\n1. **Adopt 2 Meat-Free Days:** Swap red meat for lentils, beans, or plant-based proteins (-12 kg COâ‚‚/mo).\n2. **Shift to Chicken/Fish:** Poultry generates ~80% fewer emissions than beef (-8 kg COâ‚‚/mo).\n3. **Local Produce:** Buy seasonal local groceries to minimize food mile logistics (-4 kg COâ‚‚/mo).\n\n**Potential Monthly Reduction:** ~24 kg COâ‚‚!`;
+      return `### 🍖 Food Emission Analysis\n\nAccording to your live CarbonTrack database records:\n\n• **Logged Food Impact:** ${foodAmt} kg CO₂e (${foodPct}% of your total footprint).\n• **Primary Drivers:** Meat consumption (beef/lamb ~27kg/kg emission coefficient), food waste, and non-local produce.\n\n### Recommended Actions:\n1. **Adopt 2 Meat-Free Days:** Swap red meat for lentils, beans, or plant-based proteins (-12 kg CO₂/mo).\n2. **Shift to Chicken/Fish:** Poultry generates ~80% fewer emissions than beef (-8 kg CO₂/mo).\n3. **Local Produce:** Buy seasonal local groceries to minimize food mile logistics (-4 kg CO₂/mo).\n\n**Potential Monthly Reduction:** ~24 kg CO₂!`;
     }
 
     if (q.includes('dashboard') || q.includes('chart') || q.includes('explain my') || q.includes('metric')) {
-      return `### ðŸ“Š Dashboard Metrics Overview\n\nHere is how your current dashboard components map to your sustainability profile:\n\nâ€¢ **Total Footprint (${totalCo2} kg COâ‚‚e):** Cumulative carbon emissions calculated across your logged activities.\nâ€¢ **Active Streak (${streak} Days ðŸ”¥):** Consecutive daily logins & entries recorded on CarbonTrack.\nâ€¢ **Category Pie Breakdown:** Visual split showing Food (${foodPct}%), Transport (${transPct}%), Electricity (${elecPct}%), and Shopping (${shopPct}%).\nâ€¢ **Peer Rank (#${userRank}):** Your ranking compared to overall platform users based on lowest monthly emissions.\nâ€¢ **Weekly Trend Line:** Tracks daily fluctuations to help spot emission spikes.`;
+      return `### 📊 Dashboard Metrics Overview\n\nHere is how your current dashboard components map to your sustainability profile:\n\n• **Total Footprint (${totalCo2} kg CO₂e):** Cumulative carbon emissions calculated across your logged activities.\n• **Active Streak (${streak} Days 🔥):** Consecutive daily logins & entries recorded on CarbonTrack.\n• **Category Pie Breakdown:** Visual split showing Food (${foodPct}%), Transport (${transPct}%), Electricity (${elecPct}%), and Shopping (${shopPct}%).\n• **Peer Rank (#${userRank}):** Your ranking compared to overall platform users based on lowest monthly emissions.\n• **Weekly Trend Line:** Tracks daily fluctuations to help spot emission spikes.`;
     }
 
     if (q.includes('contribute') || q.includes('highest') || q.includes('biggest') || q.includes('source') || q.includes('category')) {
       const categories = [
-        { name: 'Food ðŸ–', val: foodAmt, pct: foodPct },
-        { name: 'Transport ðŸš—', val: transAmt, pct: transPct },
-        { name: 'Electricity âš¡', val: elecAmt, pct: elecPct },
-        { name: 'Shopping ðŸ›ï¸', val: shopAmt, pct: shopPct }
+        { name: 'Food 🍖', val: foodAmt, pct: foodPct },
+        { name: 'Transport 🚗', val: transAmt, pct: transPct },
+        { name: 'Electricity ⚡', val: elecAmt, pct: elecPct },
+        { name: 'Shopping 🛍️', val: shopAmt, pct: shopPct }
       ].sort((a, b) => b.val - a.val);
 
       const top = categories[0];
-      return `### ðŸ† Category Breakdown & Highest Contributor\n\nYour highest emission contributor is **${top.name}** at **${top.val} kg COâ‚‚e** (${top.pct}% of total).\n\n### Full Breakdown:\n1. **${categories[0].name}:** ${categories[0].val} kg COâ‚‚ (${categories[0].pct}%)\n2. **${categories[1].name}:** ${categories[1].val} kg COâ‚‚ (${categories[1].pct}%)\n3. **${categories[2].name}:** ${categories[2].val} kg COâ‚‚ (${categories[2].pct}%)\n4. **${categories[3].name}:** ${categories[3].val} kg COâ‚‚ (${categories[3].pct}%)\n\nFocusing reduction efforts on **${top.name}** will yield your fastest impact!`;
+      return `### 🏆 Category Breakdown & Highest Contributor\n\nYour highest emission contributor is **${top.name}** at **${top.val} kg CO₂e** (${top.pct}% of total).\n\n### Full Breakdown:\n1. **${categories[0].name}:** ${categories[0].val} kg CO₂ (${categories[0].pct}%)\n2. **${categories[1].name}:** ${categories[1].val} kg CO₂ (${categories[1].pct}%)\n3. **${categories[2].name}:** ${categories[2].val} kg CO₂ (${categories[2].pct}%)\n4. **${categories[3].name}:** ${categories[3].val} kg CO₂ (${categories[3].pct}%)\n\nFocusing reduction efforts on **${top.name}** will yield your fastest impact!`;
     }
 
     if (q.includes('global warming') || q.includes('climate change') || q.includes('greenhouse')) {
-      return `### ðŸŒ Global Warming & Greenhouse Effect Explained\n\n**Global Warming** refers to the long-term heating of Earth's climate system observed since the pre-industrial period due to human activities, primarily fossil fuel burning.\n\n### How It Works:\n1. **Greenhouse Gases (GHGs):** COâ‚‚, Methane (CHâ‚„), and Nitrous Oxide (Nâ‚‚O) accumulate in the atmosphere.\n2. **Heat Trapping:** Sunlight penetrates the atmosphere, but outward thermal radiation is trapped like a thermal blanket.\n3. **Impacts:** Rising sea levels, extreme weather events, loss of biodiversity, and ocean acidification.\n\n**Your CarbonTrack Contribution:**\nBy tracking your **${totalCo2} kg COâ‚‚e** footprint and reducing daily emissions, you actively support global Net-Zero targets under the Paris Climate Agreement!`;
+      return `### 🌍 Global Warming & Greenhouse Effect Explained\n\n**Global Warming** refers to the long-term heating of Earth's climate system observed since the pre-industrial period due to human activities, primarily fossil fuel burning.\n\n### How It Works:\n1. **Greenhouse Gases (GHGs):** CO₂, Methane (CH₄), and Nitrous Oxide (N₂O) accumulate in the atmosphere.\n2. **Heat Trapping:** Sunlight penetrates the atmosphere, but outward thermal radiation is trapped like a thermal blanket.\n3. **Impacts:** Rising sea levels, extreme weather events, loss of biodiversity, and ocean acidification.\n\n**Your CarbonTrack Contribution:**\nBy tracking your **${totalCo2} kg CO₂e** footprint and reducing daily emissions, you actively support global Net-Zero targets under the Paris Climate Agreement!`;
     }
 
     if (q.includes('weekly') || q.includes('plan') || q.includes('routine')) {
-      return `### ðŸ“… Personalized Weekly Carbon Reduction Plan\n\nTailored for your current footprint (${totalCo2} kg COâ‚‚e):\n\nâ€¢ **Monday (Transit Focus):** Take public transit or carpool for work commutes (-5 kg COâ‚‚).\nâ€¢ **Tuesday (Plant-Based):** Prepare 100% vegetarian meals for lunch & dinner (-4 kg COâ‚‚).\nâ€¢ **Wednesday (Energy Audit):** Unplug standby devices & switch off lights when leaving rooms (-2 kg COâ‚‚).\nâ€¢ **Thursday (Eco Commute):** Walk or cycle for trips under 3 km (-3 kg COâ‚‚).\nâ€¢ **Friday (Cold Wash):** Wash laundry with cold water & air dry clothes (-3 kg COâ‚‚).\nâ€¢ **Saturday (Sustainable Shopping):** Use reusable canvas bags & avoid single-use plastics (-2 kg COâ‚‚).\nâ€¢ **Sunday (Progress Review):** Log week's activities on CarbonTrack and inspect your Living Forest!`;
+      return `### 📅 Personalized Weekly Carbon Reduction Plan\n\nTailored for your current footprint (${totalCo2} kg CO₂e):\n\n• **Monday (Transit Focus):** Take public transit or carpool for work commutes (-5 kg CO₂).\n• **Tuesday (Plant-Based):** Prepare 100% vegetarian meals for lunch & dinner (-4 kg CO₂).\n• **Wednesday (Energy Audit):** Unplug standby devices & switch off lights when leaving rooms (-2 kg CO₂).\n• **Thursday (Eco Commute):** Walk or cycle for trips under 3 km (-3 kg CO₂).\n• **Friday (Cold Wash):** Wash laundry with cold water & air dry clothes (-3 kg CO₂).\n• **Saturday (Sustainable Shopping):** Use reusable canvas bags & avoid single-use plastics (-2 kg CO₂).\n• **Sunday (Progress Review):** Log week's activities on CarbonTrack and inspect your Living Forest!`;
     }
 
     if (q.includes('transport') || q.includes('car') || q.includes('vehicle') || q.includes('commute') || q.includes('drive')) {
-      return `### ðŸš— Transport Emission Reduction Guide\n\nYour logged transport emissions stand at **${transAmt} kg COâ‚‚e** (${transPct}% of total).\n\n### Quick Ways to Reduce Transport Carbon:\nâ€¢ **Switch to Public Transit / Train:** Reduces per-passenger emissions by **75%** compared to petrol cars (-22 kg COâ‚‚/mo).\nâ€¢ **Adopt Electric Vehicles (EVs) or Cycling:** Zero direct tailpipe emissions (-35 kg COâ‚‚/mo for short urban drives).\nâ€¢ **Maintain Tire Pressure & Efficient Speed:** Keeps fuel efficiency optimal and cuts unnecessary drag.\nâ€¢ **Combine Chores:** Group errands into a single trip rather than multiple cold starts.`;
+      return `### 🚗 Transport Emission Reduction Guide\n\nYour logged transport emissions stand at **${transAmt} kg CO₂e** (${transPct}% of total).\n\n### Quick Ways to Reduce Transport Carbon:\n• **Switch to Public Transit / Train:** Reduces per-passenger emissions by **75%** compared to petrol cars (-22 kg CO₂/mo).\n• **Adopt Electric Vehicles (EVs) or Cycling:** Zero direct tailpipe emissions (-35 kg CO₂/mo for short urban drives).\n• **Maintain Tire Pressure & Efficient Speed:** Keeps fuel efficiency optimal and cuts unnecessary drag.\n• **Combine Chores:** Group errands into a single trip rather than multiple cold starts.`;
     }
 
     if (q.includes('electricity') || q.includes('power') || q.includes('energy') || q.includes('light')) {
-      return `### âš¡ Electricity Footprint & Efficiency Tips\n\nYour logged electricity emissions are **${elecAmt} kg COâ‚‚e** (${elecPct}% of total).\n\n### Actionable Electricity Optimizations:\n1. **Upgrade to Smart LED Bulbs:** Uses **80% less energy** than traditional incandescent bulbs (-6 kg COâ‚‚/mo).\n2. **Smart Power Plugs:** Automatically cuts off standby phantom power load from TVs, consoles, and chargers (-4 kg COâ‚‚/mo).\n3. **Thermostat Control:** Adjust AC settings to 24Â°C / 75Â°F to lower compressor energy draw (-8 kg COâ‚‚/mo).\n4. **Renewable Energy Tariffs:** Opt for green solar/wind grid energy plans from your provider.`;
+      return `### ⚡ Electricity Footprint & Efficiency Tips\n\nYour logged electricity emissions are **${elecAmt} kg CO₂e** (${elecPct}% of total).\n\n### Actionable Electricity Optimizations:\n1. **Upgrade to Smart LED Bulbs:** Uses **80% less energy** than traditional incandescent bulbs (-6 kg CO₂/mo).\n2. **Smart Power Plugs:** Automatically cuts off standby phantom power load from TVs, consoles, and chargers (-4 kg CO₂/mo).\n3. **Thermostat Control:** Adjust AC settings to 24°C / 75°F to lower compressor energy draw (-8 kg CO₂/mo).\n4. **Renewable Energy Tariffs:** Opt for green solar/wind grid energy plans from your provider.`;
     }
 
     if (q.includes('compare') || q.includes('community') || q.includes('leaderboard') || q.includes('rank')) {
-      return `### ðŸ‘¥ Community & Peer Comparison\n\nâ€¢ **Your Current Rank:** #${userRank} on the Global Eco Leaderboard!\nâ€¢ **Your Footprint:** ${totalCo2} kg COâ‚‚e.\nâ€¢ **Platform Average:** ~210 kg COâ‚‚e / month.\n\n${totalCo2 <= 210 ? 'ðŸŽ‰ **Great job!** Your footprint is lower than the community average!' : 'ðŸ’¡ You are slightly above the platform average. Reducing your food or transport emissions can lift your rank into the Top 3!'}`;
+      return `### 👥 Community & Peer Comparison\n\n• **Your Current Rank:** #${userRank} on the Global Eco Leaderboard!\n• **Your Footprint:** ${totalCo2} kg CO₂e.\n• **Platform Average:** ~210 kg CO₂e / month.\n\n${totalCo2 <= 210 ? '🎉 **Great job!** Your footprint is lower than the community average!' : '💡 You are slightly above the platform average. Reducing your food or transport emissions can lift your rank into the Top 3!'}`;
     }
 
     if (q.includes('budget') || q.includes('goal') || q.includes('target')) {
       const activeGoals = currentGoals?.filter(g => g.status === 'ACTIVE') || [];
       if (activeGoals.length > 0) {
         const g = activeGoals[0];
-        return `### ðŸŽ¯ Carbon Budget & Active Milestone\n\nâ€¢ **Target Category:** ${g.targetCategory}\nâ€¢ **Reduction Goal:** -${g.targetReductionPercentage}%\nâ€¢ **Current Usage:** ${Math.round(g.currentValue || 0)} / ${Math.round(g.targetValue || 100)} kg COâ‚‚e (${Math.round(g.progressPercentage || 0)}% used)\nâ€¢ **Period End:** ${g.endDate}\n\nStay on track by logging low-emission alternatives before your budget deadline!`;
+        return `### 🎯 Carbon Budget & Active Milestone\n\n• **Target Category:** ${g.targetCategory}\n• **Reduction Goal:** -${g.targetReductionPercentage}%\n• **Current Usage:** ${Math.round(g.currentValue || 0)} / ${Math.round(g.targetValue || 100)} kg CO₂e (${Math.round(g.progressPercentage || 0)}% used)\n• **Period End:** ${g.endDate}\n\nStay on track by logging low-emission alternatives before your budget deadline!`;
       }
-      return `### ðŸŽ¯ How Carbon Budgets Work\n\nCarbon budgets establish a maximum threshold of COâ‚‚e you can emit in a given timeframe (e.g. 150 kg/month).\n\nSetting a goal on CarbonTrack helps you:\n1. Track real-time progress percentage against target limits.\n2. Receive automatic warnings when approaching limit thresholds.\n3. Unlock special **Goal Master** 3D badges upon completion!`;
+      return `### 🎯 How Carbon Budgets Work\n\nCarbon budgets establish a maximum threshold of CO₂e you can emit in a given timeframe (e.g. 150 kg/month).\n\nSetting a goal on CarbonTrack helps you:\n1. Track real-time progress percentage against target limits.\n2. Receive automatic warnings when approaching limit thresholds.\n3. Unlock special **Goal Master** 3D badges upon completion!`;
     }
 
     if (q.includes('badge') || q.includes('reward') || q.includes('earn') || q.includes('trophy')) {
-      return `### ðŸ… Unlocking Badges on CarbonTrack\n\nYou can collect rare 3D badges by completing eco-friendly milestones:\n\nâ€¢ ðŸ‘‘ **Earth Savior:** Reach Rank #1 on the Global Leaderboard.\nâ€¢ ðŸ›¡ï¸ **Climate Guardian:** Reach Rank #2 on the Global Leaderboard.\nâ€¢ âš”ï¸ **Eco Warrior:** Reach Rank #3 on the Global Leaderboard.\nâ€¢ ðŸ”¥ **Streak Master:** Maintain a 7-day daily entry streak.\nâ€¢ ðŸŽ¯ **Goal Conqueror:** Successfully hit a monthly reduction goal.\nâ€¢ ðŸŒ² **Forest Founder:** Grow 10 mature trees in your Living Eco Hub!`;
+      return `### 🏅 Unlocking Badges on CarbonTrack\n\nYou can collect rare 3D badges by completing eco-friendly milestones:\n\n• 👑 **Earth Savior:** Reach Rank #1 on the Global Leaderboard.\n• 🛡️ **Climate Guardian:** Reach Rank #2 on the Global Leaderboard.\n• ⚔️ **Eco Warrior:** Reach Rank #3 on the Global Leaderboard.\n• 🔥 **Streak Master:** Maintain a 7-day daily entry streak.\n• 🎯 **Goal Conqueror:** Successfully hit a monthly reduction goal.\n• 🌲 **Forest Founder:** Grow 10 mature trees in your Living Eco Hub!`;
     }
 
     if (q.includes('improve first') || q.includes('priority') || q.includes('start') || q.includes('what should i')) {
       const topCat = transAmt >= foodAmt ? 'Transport' : 'Food';
       const topVal = Math.max(transAmt, foodAmt);
-      return `### ðŸš€ Recommended #1 Priority Improvement\n\nBased on your tracked data, your top priority for quick carbon reduction is **${topCat}** (${topVal} kg COâ‚‚e).\n\n### Your 3-Step Starter Action Plan:\n1. **Primary Action:** Replace 2 weekly car commutes with public transit or cycling (-15 kg COâ‚‚).\n2. **Secondary Action:** Shift 2 dinners per week to plant-based meals (-8 kg COâ‚‚).\n3. **Tertiary Action:** Install LED lights & turn off standby devices (-4 kg COâ‚‚).\n\n**Expected Result:** Reduces your monthly footprint by ~27 kg COâ‚‚ and boosts your Leaderboard rank!`;
+      return `### 🚀 Recommended #1 Priority Improvement\n\nBased on your tracked data, your top priority for quick carbon reduction is **${topCat}** (${topVal} kg CO₂e).\n\n### Your 3-Step Starter Action Plan:\n1. **Primary Action:** Replace 2 weekly car commutes with public transit or cycling (-15 kg CO₂).\n2. **Secondary Action:** Shift 2 dinners per week to plant-based meals (-8 kg CO₂).\n3. **Tertiary Action:** Install LED lights & turn off standby devices (-4 kg CO₂).\n\n**Expected Result:** Reduces your monthly footprint by ~27 kg CO₂ and boosts your Leaderboard rank!`;
     }
 
     if (q.includes('monthly') || q.includes('personalized plan') || q.includes('sustainability plan')) {
-      return `### ðŸ—“ï¸ 4-Week Personalized Sustainability Plan\n\nCustom created for your total footprint (${totalCo2} kg COâ‚‚e):\n\n### Week 1: Audit & Diet Shift\nâ€¢ Log all daily meals and adopt 2 vegetarian days.\nâ€¢ Expected Saving: ~6 kg COâ‚‚\n\n### Week 2: Transit Optimization\nâ€¢ Use public transit or carpool for journeys over 5 km.\nâ€¢ Expected Saving: ~10 kg COâ‚‚\n\n### Week 3: Energy Efficiency\nâ€¢ Replace incandescent bulbs with LEDs & unplug standby chargers.\nâ€¢ Expected Saving: ~4 kg COâ‚‚\n\n### Week 4: Eco Hub Offset & Review\nâ€¢ Review progress in Living Carbon Forest & unlock new tree stages!\nâ€¢ Expected Saving: ~5 kg COâ‚‚\n\n**Total Monthly Carbon Savings:** ~25 kg COâ‚‚!`;
+      return `### 🗓️ 4-Week Personalized Sustainability Plan\n\nCustom created for your total footprint (${totalCo2} kg CO₂e):\n\n### Week 1: Audit & Diet Shift\n• Log all daily meals and adopt 2 vegetarian days.\n• Expected Saving: ~6 kg CO₂\n\n### Week 2: Transit Optimization\n• Use public transit or carpool for journeys over 5 km.\n• Expected Saving: ~10 kg CO₂\n\n### Week 3: Energy Efficiency\n• Replace incandescent bulbs with LEDs & unplug standby chargers.\n• Expected Saving: ~4 kg CO₂\n\n### Week 4: Eco Hub Offset & Review\n• Review progress in Living Carbon Forest & unlock new tree stages!\n• Expected Saving: ~5 kg CO₂\n\n**Total Monthly Carbon Savings:** ~25 kg CO₂!`;
     }
 
     if (q.includes('photosynthesis')) {
-      return `### ðŸŒ¿ What is Photosynthesis?\n\n**Photosynthesis** is the natural chemical process by which green plants convert light energy into chemical energy stored in glucose:\n\n\`6COâ‚‚ + 6Hâ‚‚O + Light Energy âž” Câ‚†Hâ‚â‚‚Oâ‚† + 6Oâ‚‚\`\n\nA single mature tree absorbs approx **22 kg COâ‚‚ per year**, which is modeled inside your **CarbonTrack Living Forest**!`;
+      return `### 🌿 What is Photosynthesis?\n\n**Photosynthesis** is the natural chemical process by which green plants convert light energy into chemical energy stored in glucose:\n\n\`6CO₂ + 6H₂O + Light Energy ➔ C₆H₁₂O₆ + 6O₂\`\n\nA single mature tree absorbs approx **22 kg CO₂ per year**, which is modeled inside your **CarbonTrack Living Forest**!`;
     }
 
     if (q.includes('net zero') || q.includes('net-zero')) {
-      return `### ðŸŒ What is Net-Zero?\n\n**Net-Zero** means achieving a balance between greenhouse gases put into the atmosphere and those taken out.\n\nYour tracked total of **${totalCo2} kg COâ‚‚e** requires **${Math.ceil(totalCo2 / 22)} trees** to achieve complete annual Net-Zero neutrality!`;
+      return `### 🌐 What is Net-Zero?\n\n**Net-Zero** means achieving a balance between greenhouse gases put into the atmosphere and those taken out.\n\nYour tracked total of **${totalCo2} kg CO₂e** requires **${Math.ceil(totalCo2 / 22)} trees** to achieve complete annual Net-Zero neutrality!`;
     }
 
     if (q.includes('joke')) {
-      return `### ðŸ˜ƒ Green Energy Joke!\n\n**Q:** Why did the solar panel break up with the light bulb?\n**A:** Because it felt too much pressure to produce a bright reaction, but it still loved the sun!\n\n*Keep up the great work reducing your ${totalCo2} kg COâ‚‚ footprint on CarbonTrack!*`;
+      return `### 😃 Green Energy Joke!\n\n**Q:** Why did the solar panel break up with the light bulb?\n**A:** Because it felt too much pressure to produce a bright reaction, but it still loved the sun!\n\n*Keep up the great work reducing your ${totalCo2} kg CO₂ footprint on CarbonTrack!*`;
     }
 
-    return `### ðŸ¤– CarbonTrack AI Assistant\n\nI processed your query: *"${query}"*\n\n### Live Footprint Context:\nâ€¢ **Total Logged Emissions:** ${totalCo2} kg COâ‚‚e\nâ€¢ **Active Streak:** ${streak} Days ðŸ”¥\nâ€¢ **Leaderboard Rank:** #${userRank}\nâ€¢ **Top Category:** ${transAmt >= foodAmt ? 'Transport (' + transAmt + ' kg)' : 'Food (' + foodAmt + ' kg)'}\n\n### Suggested Questions You Can Ask Me:\nâ€¢ *"Why is my food emission high?"*\nâ€¢ *"Explain global warming"*\nâ€¢ *"Suggest a weekly carbon reduction plan"*\nâ€¢ *"How can I reduce transport emissions?"*\nâ€¢ *"Explain my electricity graph"*\nâ€¢ *"Compare me with the community"*\nâ€¢ *"Generate a personalized monthly sustainability plan"*`;
+    return `### 🤖 CarbonTrack AI Assistant\n\nI processed your query: *"${query}"*\n\n### Live Footprint Context:\n• **Total Logged Emissions:** ${totalCo2} kg CO₂e\n• **Active Streak:** ${streak} Days 🔥\n• **Leaderboard Rank:** #${userRank}\n• **Top Category:** ${transAmt >= foodAmt ? 'Transport (' + transAmt + ' kg)' : 'Food (' + foodAmt + ' kg)'}\n\n### Suggested Questions You Can Ask Me:\n• *"Why is my food emission high?"*\n• *"Explain global warming"*\n• *"Suggest a weekly carbon reduction plan"*\n• *"How can I reduce transport emissions?"*\n• *"Explain my electricity graph"*\n• *"Compare me with the community"*\n• *"Generate a personalized monthly sustainability plan"*`;
   };
 
   const handleLogout = () => {
@@ -1792,7 +1423,7 @@ export default function App() {
           <div style={{ marginTop: '44px', display: 'flex', gap: '36px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <span style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--color-green)' }}>50+</span>
-              <span style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>COâ‚‚e reference values</span>
+              <span style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>CO₂e reference values</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <span style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--color-cyan)' }}>Real-time</span>
@@ -1865,7 +1496,7 @@ export default function App() {
             </button>
           </form>
 
-          {/* â”€â”€ Google OAuth2 Sign-In â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+          {/* ── Google OAuth2 Sign-In ─────────────────────────────────────── */}
           <div style={{ margin: '24px 0', display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{ flex: 1, height: '1px', background: 'rgba(0, 240, 255, 0.12)' }} />
             <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.05em' }}>or continue with</span>
@@ -2070,7 +1701,7 @@ export default function App() {
                   {Math.round(summary.totalCo2e)} kg
                 </span>
                 <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  COâ‚‚e lifetime total
+                  CO₂e lifetime total
                 </span>
               </div>
  
@@ -2090,7 +1721,7 @@ export default function App() {
                   {summary.currentStreak || 0}
                 </span>
                 <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-                  ðŸ”¥ Active Streak Days
+                  🔥 Active Streak Days
                 </span>
               </div>
  
@@ -2155,7 +1786,7 @@ export default function App() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px', margin: 0, textTransform: 'none' }}>
                     <TrendingDown size={18} color="var(--color-cyan)" />
-                    <span>Weekly trend (kg COâ‚‚e)</span>
+                    <span>Weekly trend (kg CO₂e)</span>
                   </h3>
                   <div style={{ display: 'flex', gap: '4px', background: 'rgba(255,255,255,0.03)', padding: '3px', borderRadius: '6px' }}>
                     {['daily', 'weekly', 'monthly'].map((interval) => (
@@ -2241,12 +1872,12 @@ export default function App() {
                 </h3>
                 
                 <div style={{ background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(255, 0, 127, 0.08))', padding: '24px', borderRadius: '10px', marginBottom: '24px', border: '1px solid rgba(0, 240, 255, 0.2)', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>ðŸ†</div>
+                  <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>🏆</div>
                   <h4 style={{ fontSize: '1.4rem', color: '#fff', margin: '0 0 8px 0', fontFamily: 'var(--font-display)' }}>You are in the Top {summary.benchmarking.userPercentile}% of eco-friendly users!</h4>
                   <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.95rem' }}>Keep up the great work! Your carbon footprint is lower than {Math.max(0, 100 - summary.benchmarking.userPercentile)}% of the community.</p>
                 </div>
 
-                <h4 style={{ fontSize: '1.05rem', marginBottom: '16px', color: 'var(--text-primary)' }}>Category Comparison (kg COâ‚‚e)</h4>
+                <h4 style={{ fontSize: '1.05rem', marginBottom: '16px', color: 'var(--text-primary)' }}>Category Comparison (kg CO₂e)</h4>
                 <div style={{ height: '300px' }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={summary.benchmarking.categoryComparisons} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
@@ -2290,7 +1921,7 @@ export default function App() {
                             {goal.targetCategory === 'OVERALL' ? 'Overall Footprint' : `${goal.targetCategory.toLowerCase()} budget`} ({goal.targetReductionPercentage}% cut)
                           </span>
                           <span style={{ color: goal.currentValue > goal.targetValue ? 'var(--color-rose)' : 'var(--color-green)', fontWeight: '700', fontFamily: 'var(--font-sans)' }}>
-                            {goal.currentValue} / {goal.targetValue} kg COâ‚‚e
+                            {goal.currentValue} / {goal.targetValue} kg CO₂e
                           </span>
                         </div>
 
@@ -2319,7 +1950,7 @@ export default function App() {
                     <Bot size={20} color="var(--color-cyan)" />
                     <span style={{ background: 'var(--grad-primary)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 800 }}>CarbonTrack AI Assistant</span>
                   </h3>
-                  <span className="saving-badge" style={{ fontSize: '0.75rem' }}>âœ¨ Live AI</span>
+                  <span className="saving-badge" style={{ fontSize: '0.75rem' }}>✨ Live AI</span>
                 </div>
                 
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.4', marginBottom: '16px' }}>
@@ -2406,7 +2037,7 @@ export default function App() {
                       <th>Quantity</th>
                       <th>Unit</th>
                       <th>Log Date</th>
-                      <th>Calculated COâ‚‚e</th>
+                      <th>Calculated CO₂e</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
@@ -2479,7 +2110,7 @@ export default function App() {
                           {goal.currentValue}
                         </span>
                         <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginLeft: '6px' }}>
-                          / {goal.targetValue} kg COâ‚‚e budget limit
+                          / {goal.targetValue} kg CO₂e budget limit
                         </span>
                       </div>
 
@@ -2581,27 +2212,27 @@ export default function App() {
 
           const lbGetTrend = (userId) => {
             const v = [...String(userId)].reduce((a, c) => a + c.charCodeAt(0), 0) % 5;
-            if (v === 0) return { label: 'â¬‡ -2', cls: 'down' };
+            if (v === 0) return { label: '⬇ -2', cls: 'down' };
             if (v === 1) return { label: 'NEW', cls: 'new' };
-            if (v === 2) return { label: 'â¬† +1', cls: 'up' };
-            if (v === 3) return { label: 'â¬† +3', cls: 'up' };
-            return { label: 'â¬‡ -1', cls: 'down' };
+            if (v === 2) return { label: '⬆ +1', cls: 'up' };
+            if (v === 3) return { label: '⬆ +3', cls: 'up' };
+            return { label: '⬇ -1', cls: 'down' };
           };
 
           const lbAiComment = (() => {
             const myEntry = globalLeaderboard.find(r => r.username === user?.username);
-            if (!myEntry) return 'ðŸŒ Leaderboard is live! See how the eco community is performing this month.';
+            if (!myEntry) return '🌍 Leaderboard is live! See how the eco community is performing this month.';
             const rank = myEntry.rank;
             const total = globalLeaderboard.length;
-            if (rank === 1) return `ðŸ† Incredible! ${myEntry.username}, you're the #1 Carbon Champion this month with just ${myEntry.totalCo2e} kg COâ‚‚!`;
-            if (rank <= 3) return `ðŸ¥‡ Amazing work! You're in the Top 3 eco leaders this month at Rank #${rank}. Keep it up!`;
+            if (rank === 1) return `🏆 Incredible! ${myEntry.username}, you're the #1 Carbon Champion this month with just ${myEntry.totalCo2e} kg CO₂!`;
+            if (rank <= 3) return `🥇 Amazing work! You're in the Top 3 eco leaders this month at Rank #${rank}. Keep it up!`;
             if (rank <= 10) {
               const above = globalLeaderboard[rank - 2];
               const diff = above ? (myEntry.totalCo2e - above.totalCo2e).toFixed(1) : '?';
-              return `ðŸ“ˆ You're at Rank #${rank}. Just ${diff} kg COâ‚‚ separates you from Rank #${rank - 1}. Log more sustainable activities!`;
+              return `📈 You're at Rank #${rank}. Just ${diff} kg CO₂ separates you from Rank #${rank - 1}. Log more sustainable activities!`;
             }
             const topUser = lbTop3[0];
-            return `ðŸŒ± You're at Rank #${rank} of ${total}. ${topUser?.username || 'The leader'} is leading with ${topUser?.totalCo2e} kg COâ‚‚. Every sustainable choice counts!`;
+            return `🌱 You're at Rank #${rank} of ${total}. ${topUser?.username || 'The leader'} is leading with ${topUser?.totalCo2e} kg CO₂. Every sustainable choice counts!`;
           })();
 
           return (
@@ -2634,11 +2265,11 @@ export default function App() {
               {/* Scope Tabs */}
               <div className="leaderboard-tabs">
                 <button className={`lb-tab ${lbScope === 'global' ? 'active' : ''}`} onClick={() => setLbScope('global')}>
-                  ðŸŒ Global Rankings
+                  🌍 Global Rankings
                 </button>
                 {user?.organizationName && (
                   <button className={`lb-tab ${lbScope === 'org' ? 'active' : ''}`} onClick={() => setLbScope('org')}>
-                    ðŸ¢ {user.organizationName}
+                    🏢 {user.organizationName}
                   </button>
                 )}
               </div>
@@ -2648,7 +2279,7 @@ export default function App() {
                 <div className="champions-podium-wrapper glass-panel">
                   <div style={{ textAlign: 'center', marginBottom: '6px' }}>
                     <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', letterSpacing: '1.5px', textTransform: 'uppercase' }}>
-                      ðŸ† Top 3 Champions
+                      🏆 Top 3 Champions
                     </span>
                   </div>
                   <div className="champions-podium-container">
@@ -2658,7 +2289,7 @@ export default function App() {
                       lbDisplayTop3[2] ? { ...lbDisplayTop3[2], podiumRank: 3 } : null,
                     ].filter(Boolean).map((row) => {
                       const gender = row.userId === user?.id ? userGender : lbGetGender(row.userId);
-                      const crownLabel = row.podiumRank === 1 ? 'ðŸ‘‘' : row.podiumRank === 2 ? 'ðŸ¥ˆ' : 'ðŸ¥‰';
+                      const crownLabel = row.podiumRank === 1 ? '👑' : row.podiumRank === 2 ? '🥈' : '🥉';
                       return (
                         <div key={row.userId} className={`podium-column rank-${row.podiumRank}`}>
                           <div className="podium-spotlight" />
@@ -2671,7 +2302,7 @@ export default function App() {
                                 <span style={{ fontSize: '0.65rem', color: 'var(--color-green)', marginLeft: '4px' }}>(You)</span>
                               )}
                             </div>
-                            <div className="podium-co2-tag">{row.totalCo2e} kg COâ‚‚</div>
+                            <div className="podium-co2-tag">{row.totalCo2e} kg CO₂</div>
                             {row.badges?.length > 0 && (
                               <div className="podium-badges">
                                 {row.badges.slice(0, 3).map((b, idx) => (
@@ -2730,12 +2361,12 @@ export default function App() {
 
                         <div className="card-stats-section">
                           <div className="stat-item">
-                            <span className="label">COâ‚‚ This Month</span>
+                            <span className="label">CO₂ This Month</span>
                             <span className="val co2-val">{row.totalCo2e} kg</span>
                           </div>
                           <div className="stat-item">
                             <span className="label">Est. Trees Saved</span>
-                            <span className="val trees-val">~{Math.max(0, Math.round((100 - row.totalCo2e) / 21))} ðŸŒ³</span>
+                            <span className="val trees-val">~{Math.max(0, Math.round((100 - row.totalCo2e) / 21))} 🌳</span>
                           </div>
                         </div>
 
@@ -2804,7 +2435,7 @@ export default function App() {
               <div className="metric-card">
                 <span className="title">Company Total</span>
                 <span className="value" style={{ fontFamily: 'var(--font-mono)' }}>{orgSummary.totalCo2e} kg</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>COâ‚‚e aggregate this month</span>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>CO₂e aggregate this month</span>
               </div>
             </div>
 
@@ -2925,16 +2556,16 @@ export default function App() {
           
           // Determine Dynamic Weather based on total emissions
           let weatherType = 'sunny';
-          let weatherLabel = 'â˜€ï¸ Clear & Sunny (Low Emissions)';
+          let weatherLabel = '☀️ Clear & Sunny (Low Emissions)';
           if (totalFootprint > 300) {
             weatherType = 'smog';
-            weatherLabel = 'ðŸŒ«ï¸ High Emissions - Smog Haze Overlay';
+            weatherLabel = '🌫️ High Emissions - Smog Haze Overlay';
           } else if (totalFootprint > 150) {
             weatherType = 'cloudy';
-            weatherLabel = 'â›… Medium Emissions - Overcast Cloudiness';
+            weatherLabel = '⛅ Medium Emissions - Overcast Cloudiness';
           } else if (totalFootprint < 80) {
             weatherType = 'rainbow';
-            weatherLabel = 'ðŸŒˆ Excellent Sustainability - Rainbow & Vibrant Aura';
+            weatherLabel = '🌈 Excellent Sustainability - Rainbow & Vibrant Aura';
           }
 
           const distVal = parseFloat(travelDistance) || 0;
@@ -2963,7 +2594,7 @@ export default function App() {
 
                 <div className="metric-card">
                   <span className="title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Globe size={16} color="var(--color-cyan)" /> Carbon Absorption</span>
-                  <span className="value" style={{ fontFamily: 'var(--font-mono)' }}>{totalFootprint.toFixed(1)} <span style={{ fontSize: '0.9rem' }}>kg COâ‚‚</span></span>
+                  <span className="value" style={{ fontFamily: 'var(--font-mono)' }}>{totalFootprint.toFixed(1)} <span style={{ fontSize: '0.9rem' }}>kg CO₂</span></span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>annual offset target required</span>
                 </div>
 
@@ -2975,7 +2606,7 @@ export default function App() {
 
                 <div className="metric-card">
                   <span className="title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Droplets size={16} color="var(--color-amber)" /> Oxygen Generated</span>
-                  <span className="value" style={{ color: 'var(--color-amber)', fontFamily: 'var(--font-mono)' }}>{Math.round(totalTreesNeeded * 118)} <span style={{ fontSize: '0.9rem' }}>kg Oâ‚‚</span></span>
+                  <span className="value" style={{ color: 'var(--color-amber)', fontFamily: 'var(--font-mono)' }}>{Math.round(totalTreesNeeded * 118)} <span style={{ fontSize: '0.9rem' }}>kg O₂</span></span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>annual atmospheric oxygen production</span>
                 </div>
               </div>
@@ -3025,10 +2656,10 @@ export default function App() {
                 ))}
 
                 {/* Flying Fauna */}
-                <div className="fauna-butterfly" style={{ top: '25%', left: '20%' }}>ðŸ¦‹</div>
-                <div className="fauna-butterfly" style={{ top: '40%', right: '25%', animationDelay: '2s' }}>ðŸ¦‹</div>
-                <div className="fauna-bird" style={{ top: '15%' }}>ðŸ¦</div>
-                <div className="fauna-bird" style={{ top: '22%', animationDelay: '4s' }}>ðŸ¦</div>
+                <div className="fauna-butterfly" style={{ top: '25%', left: '20%' }}>🦋</div>
+                <div className="fauna-butterfly" style={{ top: '40%', right: '25%', animationDelay: '2s' }}>🦋</div>
+                <div className="fauna-bird" style={{ top: '15%' }}>🐦</div>
+                <div className="fauna-bird" style={{ top: '22%', animationDelay: '4s' }}>🐦</div>
 
                 {/* Forest Header Bar */}
                 <div style={{ position: 'relative', zIndex: 10, padding: '24px 30px 10px 30px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -3049,20 +2680,20 @@ export default function App() {
                     // Calculate tree growth stage based on carbon progress
                     const treeOffsetVal = (idx + 1) * 22;
                     let stage = 'seed';
-                    let stageEmoji = 'ðŸŒ±';
+                    let stageEmoji = '🌱';
                     let stageName = 'Seed';
 
                     if (totalFootprint >= treeOffsetVal) {
                       stage = 'mature';
-                      stageEmoji = 'ðŸŒ²';
+                      stageEmoji = '🌲';
                       stageName = 'Mature Tree';
                     } else if (totalFootprint >= treeOffsetVal - 10) {
                       stage = 'young';
-                      stageEmoji = 'ðŸŒ³';
+                      stageEmoji = '🌳';
                       stageName = 'Young Tree';
                     } else if (totalFootprint >= treeOffsetVal - 18) {
                       stage = 'sapling';
-                      stageEmoji = 'ðŸŒ¿';
+                      stageEmoji = '🌿';
                       stageName = 'Sapling';
                     }
 
@@ -3114,7 +2745,7 @@ export default function App() {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
                       <div style={{ background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>COâ‚‚ Absorbed</span>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>CO₂ Absorbed</span>
                         <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-green)', fontFamily: 'var(--font-mono)' }}>{selectedTree.co2Absorbed} kg</div>
                       </div>
                       <div style={{ background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
@@ -3149,7 +2780,7 @@ export default function App() {
                     <span>AI Eco Guide Observations</span>
                   </h3>
                   <div style={{ background: 'rgba(0, 240, 255, 0.04)', border: '1px solid rgba(0, 240, 255, 0.15)', borderRadius: '10px', padding: '14px', fontSize: '0.88rem', color: 'var(--text-primary)', lineHeight: '1.55' }}>
-                    "Your recent transport improvements helped <strong>Tree Node #4</strong> reach <strong>Mature Canopy</strong> stage this month! Cut another <strong>15 kg COâ‚‚</strong> to unlock 2 more trees!"
+                    "Your recent transport improvements helped <strong>Tree Node #4</strong> reach <strong>Mature Canopy</strong> stage this month! Cut another <strong>15 kg CO₂</strong> to unlock 2 more trees!"
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                     <span>Forest Carbon Neutrality:</span>
@@ -3185,25 +2816,25 @@ export default function App() {
                 </h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                   <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
-                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>ðŸŒ³</span>
+                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>🌳</span>
                     <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-green)', fontFamily: 'var(--font-mono)' }}>{Math.round(totalFootprint / 15)} Trees</span>
                     <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>Planting equivalent trees grown for 10 years</p>
                   </div>
 
                   <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
-                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>ðŸš—</span>
+                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>🚗</span>
                     <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-cyan)', fontFamily: 'var(--font-mono)' }}>{Math.round(totalFootprint * 4.2)} km</span>
                     <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>Petrol driving distance avoided</p>
                   </div>
 
                   <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
-                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>ðŸ’¡</span>
+                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>💡</span>
                     <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-amber)', fontFamily: 'var(--font-mono)' }}>{Math.round(totalFootprint / 2.5)} Days</span>
                     <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>Home power electricity consumption</p>
                   </div>
 
                   <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
-                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>âœˆï¸</span>
+                    <span style={{ fontSize: '2rem', display: 'block', marginBottom: '6px' }}>✈️</span>
                     <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-pink)', fontFamily: 'var(--font-mono)' }}>{(totalFootprint / 150).toFixed(1)} Flights</span>
                     <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>Short-haul regional flight trips</p>
                   </div>
@@ -3252,9 +2883,9 @@ export default function App() {
                   <ResponsiveContainer width="100%" height="95%">
                     <BarChart data={commuteChartData} layout="vertical" margin={{ top: 10, right: 30, left: 20, bottom: 10 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.03)" horizontal={false} />
-                      <XAxis type="number" stroke="var(--text-secondary)" fontSize={11} style={{ fontFamily: 'var(--font-mono)' }} label={{ value: 'kg COâ‚‚e', position: 'insideBottom', offset: -5, fill: 'var(--text-secondary)', fontSize: 10 }} />
+                      <XAxis type="number" stroke="var(--text-secondary)" fontSize={11} style={{ fontFamily: 'var(--font-mono)' }} label={{ value: 'kg CO₂e', position: 'insideBottom', offset: -5, fill: 'var(--text-secondary)', fontSize: 10 }} />
                       <YAxis dataKey="mode" type="category" stroke="var(--text-secondary)" fontSize={11} width={95} style={{ fontFamily: 'var(--font-display)' }} />
-                      <Tooltip formatter={(value) => `${value} kg COâ‚‚e`} contentStyle={{ background: 'rgba(6, 7, 20, 0.95)', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff', backdropFilter: 'blur(10px)' }} />
+                      <Tooltip formatter={(value) => `${value} kg CO₂e`} contentStyle={{ background: 'rgba(6, 7, 20, 0.95)', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '8px', color: '#fff', backdropFilter: 'blur(10px)' }} />
                       <Bar dataKey="co2" radius={[0, 4, 4, 0]} barSize={14}>
                         {commuteChartData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -3268,7 +2899,7 @@ export default function App() {
                 <div style={{ background: 'rgba(0, 240, 212, 0.04)', border: '1px solid rgba(0, 240, 212, 0.15)', borderRadius: '10px', padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '16px' }}>
                   <span style={{ fontSize: '0.88rem', fontWeight: 'bold', color: 'var(--color-cyan)', fontFamily: 'var(--font-display)' }}>Simulated Commute Impact:</span>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-primary)', lineHeight: '1.4' }}>
-                    Choosing <strong>Train / Bus</strong> instead of driving a <strong>Petrol Car</strong> for this distance avoids <strong>{savings.toFixed(1)} kg COâ‚‚e</strong>.
+                    Choosing <strong>Train / Bus</strong> instead of driving a <strong>Petrol Car</strong> for this distance avoids <strong>{savings.toFixed(1)} kg CO₂e</strong>.
                     This saves carbon equivalent to growing <strong>{treesEquivalent.toFixed(2)} trees</strong> for a full year!
                   </p>
                 </div>
@@ -3291,10 +2922,10 @@ export default function App() {
           const shopLvl = getCategoryLevel('SHOPPING', shoppingAmount);
 
           const getBadgeText = (lvl) => {
-            if (lvl === 'high') return 'ðŸ”´ High Emission';
-            if (lvl === 'medium') return 'ðŸŸ¡ Medium Impact';
-            if (lvl === 'low') return 'ðŸŸ¢ Low Impact';
-            return 'âœ¨ Carbon Neutral';
+            if (lvl === 'high') return '🔴 High Emission';
+            if (lvl === 'medium') return '🟡 Medium Impact';
+            if (lvl === 'low') return '🟢 Low Impact';
+            return '✨ Carbon Neutral';
           };
 
           const getCategoryScore = (cat, amt) => {
@@ -3340,18 +2971,18 @@ export default function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', margin: '10px 0', fontSize: '1.2rem' }}>
-                        <span title="Vegetarian Meals">ðŸ¥—</span>
-                        <span title="Plant-based Foods">ðŸŒ±</span>
-                        <span title="Fresh Fruits">ðŸŽ</span>
-                        <span title="Vegetables">ðŸ¥¦</span>
-                        <span title="Chicken/Poultry">ðŸ—</span>
-                        <span title="Fish">ðŸŸ</span>
+                        <span title="Vegetarian Meals">🥗</span>
+                        <span title="Plant-based Foods">🌱</span>
+                        <span title="Fresh Fruits">🍎</span>
+                        <span title="Vegetables">🥦</span>
+                        <span title="Chicken/Poultry">🍗</span>
+                        <span title="Fish">🐟</span>
                       </div>
 
                       <p className="insight-description">
-                        Current: <strong>{foodAmount.toFixed(1)} kg COâ‚‚</strong>. {
+                        Current: <strong>{foodAmount.toFixed(1)} kg CO₂</strong>. {
                           foodLvl === 'high' ? 'Your diet has a high carbon footprint. Try cutting back red meat and reducing grocery waste.' :
-                          foodLvl === 'medium' ? 'Your food emissions are moderate. Swapping a few meals for vegetarian options can save up to 15 kg COâ‚‚/mo.' :
+                          foodLvl === 'medium' ? 'Your food emissions are moderate. Swapping a few meals for vegetarian options can save up to 15 kg CO₂/mo.' :
                           'Excellent green diet! You choose low-carbon plant foods and healthy options.'
                         }
                       </p>
@@ -3390,18 +3021,18 @@ export default function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', margin: '10px 0', fontSize: '1.2rem' }}>
-                        <span title="Bus">ðŸšŒ</span>
-                        <span title="Train">ðŸš†</span>
-                        <span title="Metro">ðŸš‡</span>
-                        <span title="Bicycle">ðŸš²</span>
-                        <span title="Walking">ðŸš¶</span>
-                        <span title="EV">âš¡</span>
+                        <span title="Bus">🚌</span>
+                        <span title="Train">🚆</span>
+                        <span title="Metro">🚇</span>
+                        <span title="Bicycle">🚲</span>
+                        <span title="Walking">🚶</span>
+                        <span title="EV">⚡</span>
                       </div>
 
                       <p className="insight-description">
-                        Current: <strong>{transportAmount.toFixed(1)} kg COâ‚‚</strong>. {
+                        Current: <strong>{transportAmount.toFixed(1)} kg CO₂</strong>. {
                           transLvl === 'high' ? 'High commute emissions! Prioritize public transit, bike, or walk short distances to lower footprint.' :
-                          transLvl === 'medium' ? 'Moderate transport emissions. Swapping driving for public transit or an EV can save 22 kg COâ‚‚/mo.' :
+                          transLvl === 'medium' ? 'Moderate transport emissions. Swapping driving for public transit or an EV can save 22 kg CO₂/mo.' :
                           'Fantastic! You rely on sustainable, active, or public transportation.'
                         }
                       </p>
@@ -3440,16 +3071,16 @@ export default function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', margin: '10px 0', fontSize: '1.2rem' }}>
-                        <span title="Solar Panels">â˜€ï¸</span>
-                        <span title="LED Bulbs">ðŸ’¡</span>
-                        <span title="Wind Power">ðŸŒ€</span>
-                        <span title="Smart Plugs">ðŸ”Œ</span>
+                        <span title="Solar Panels">☀️</span>
+                        <span title="LED Bulbs">💡</span>
+                        <span title="Wind Power">🌀</span>
+                        <span title="Smart Plugs">🔌</span>
                       </div>
 
                       <p className="insight-description">
-                        Current: <strong>{electricityAmount.toFixed(1)} kg COâ‚‚</strong>. {
+                        Current: <strong>{electricityAmount.toFixed(1)} kg CO₂</strong>. {
                           elecLvl === 'high' ? 'High home utility emissions. Switch off standby appliances and upgrade to smart LEDs.' :
-                          elecLvl === 'medium' ? 'Moderate energy draw. Swapping to LED lighting and smart power strips can save 12 kg COâ‚‚/mo.' :
+                          elecLvl === 'medium' ? 'Moderate energy draw. Swapping to LED lighting and smart power strips can save 12 kg CO₂/mo.' :
                           'Excellent home energy efficiency! Your electric footprint is highly optimized.'
                         }
                       </p>
@@ -3488,16 +3119,16 @@ export default function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '8px', margin: '10px 0', fontSize: '1.2rem' }}>
-                        <span title="Reusable Bags">ðŸ›ï¸</span>
-                        <span title="Sustainable Clothing">ðŸ‘•</span>
-                        <span title="Recycled Goods">â™»ï¸</span>
-                        <span title="Eco Shopping">ðŸŒ±</span>
+                        <span title="Reusable Bags">🛍️</span>
+                        <span title="Sustainable Clothing">👕</span>
+                        <span title="Recycled Goods">♻️</span>
+                        <span title="Eco Shopping">🌱</span>
                       </div>
 
                       <p className="insight-description">
-                        Current: <strong>{shoppingAmount.toFixed(1)} kg COâ‚‚</strong>. {
+                        Current: <strong>{shoppingAmount.toFixed(1)} kg CO₂</strong>. {
                           shopLvl === 'high' ? 'High consumption emissions! Transition to second-hand clothing, local items, and low waste.' :
-                          shopLvl === 'medium' ? 'Moderate shopping emissions. Purchasing recycled and conscious brands can save 10 kg COâ‚‚/mo.' :
+                          shopLvl === 'medium' ? 'Moderate shopping emissions. Purchasing recycled and conscious brands can save 10 kg CO₂/mo.' :
                           'Conscious retail choices! You choose reusable, organic, and recycled products.'
                         }
                       </p>
@@ -3538,7 +3169,7 @@ export default function App() {
                         setChatMessages([
                           {
                             sender: 'bot',
-                            text: "ðŸ‘‹ **New Chat Started!** How can I assist you with your carbon footprint today?",
+                            text: "👋 **New Chat Started!** How can I assist you with your carbon footprint today?",
                             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                           }
                         ]);
@@ -3776,7 +3407,7 @@ export default function App() {
                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Live Estimated Impact:</span>
                   </div>
                   <span style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--color-cyan)', fontFamily: 'var(--font-mono)' }}>
-                    {liveEstimatedCo2.toFixed(2)} kg COâ‚‚e
+                    {liveEstimatedCo2.toFixed(2)} kg CO₂e
                   </span>
                 </div>
 
@@ -3824,7 +3455,7 @@ export default function App() {
                     value={goalCat}
                     onChange={(e) => setGoalCat(e.target.value)}
                   >
-                    <option value="OVERALL">Overall Footprint (Total COâ‚‚e)</option>
+                    <option value="OVERALL">Overall Footprint (Total CO₂e)</option>
                     <option value="TRANSPORT">Transport Category</option>
                     <option value="ELECTRICITY">Electricity Category</option>
                     <option value="FOOD">Food Category</option>
@@ -3930,7 +3561,7 @@ export default function App() {
               </div>
               <div style={{ background: 'rgba(255,255,255,0.03)', padding: '15px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '5px' }}>Active Streak</div>
-                <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--color-amber)', fontFamily: 'var(--font-mono)' }}>{summary.currentStreak || 0} <span style={{fontSize: '0.8rem', fontWeight: 400}}>Days</span> ðŸ”¥</div>
+                <div style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--color-amber)', fontFamily: 'var(--font-mono)' }}>{summary.currentStreak || 0} <span style={{fontSize: '0.8rem', fontWeight: 400}}>Days</span> 🔥</div>
               </div>
             </div>
 
