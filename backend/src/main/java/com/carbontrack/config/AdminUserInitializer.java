@@ -19,25 +19,6 @@ public class AdminUserInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        User admin = userRepository.findByUsername("admin").orElse(null);
-
-        if (admin == null) {
-            System.out.println("[Admin Init] No platform admin user found. Initializing default admin user...");
-            admin = User.builder()
-                    .username("admin")
-                    .passwordHash(passwordEncoder.encode("admin123"))
-                    .role(Role.ADMIN)
-                    .organization(organizationRepository.findAll().stream().findFirst().orElse(null))
-                    .build();
-            userRepository.save(admin);
-            System.out.println("[Admin Init] Default platform admin user created successfully! Username: 'admin', Password: 'admin123'");
-        } else {
-            if (admin.getOrganization() == null) {
-                System.out.println("[Admin Init] Admin user exists but has no organization. Assigning default organization...");
-                admin.setOrganization(organizationRepository.findAll().stream().findFirst().orElse(null));
-                userRepository.save(admin);
-            }
-            System.out.println("[Admin Init] Platform admin user already exists and is configured.");
-        }
+        // Platform admin auto-creation is disabled per user request
     }
 }

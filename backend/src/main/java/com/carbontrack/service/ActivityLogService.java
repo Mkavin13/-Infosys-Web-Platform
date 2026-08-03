@@ -29,7 +29,7 @@ public class ActivityLogService {
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
-    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations"}, allEntries = true)
+    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations", "leaderboard"}, allEntries = true)
     public ActivityLogDto createLog(ActivityLogRequest request, User user) {
         double co2e = emissionCalculationService.calculateCo2e(
                 request.getCategory(),
@@ -77,7 +77,7 @@ public class ActivityLogService {
     }
 
     @Transactional
-    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations"}, allEntries = true)
+    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations", "leaderboard"}, allEntries = true)
     public ActivityLogDto updateLog(Long id, ActivityLogRequest request, User user) {
         ActivityLog existing = activityLogRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Activity log not found with id: " + id));
@@ -113,7 +113,7 @@ public class ActivityLogService {
     }
 
     @Transactional
-    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations"}, allEntries = true)
+    @CacheEvict(value = {"dailySummary", "weeklySummary", "monthlySummary", "recommendations", "leaderboard"}, allEntries = true)
     public void deleteLog(Long id, User user) {
         ActivityLog existing = activityLogRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Activity log not found with id: " + id));

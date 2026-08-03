@@ -14,4 +14,7 @@ public class LeaderboardUserDto {
     private Double totalCo2e;
     private Integer rank;
     private List<String> badges;
+    private String strongestCategory;
+    private String habitTip;
+    private boolean isCurrentUser;
 }

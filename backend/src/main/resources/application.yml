@@ -5,10 +5,18 @@ spring:
   application:
     name: carbontrack-backend
   profiles:
-    active: mysql
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   jackson:
     date-format: yyyy-MM-dd
     time-zone: UTC
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:}
 
 jwt:
   # Base64-encoded 256-bit key: "carbontracksustainabilityanalyticsplatform2026secretkey"

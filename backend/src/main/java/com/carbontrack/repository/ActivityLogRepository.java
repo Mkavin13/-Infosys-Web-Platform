@@ -45,7 +45,7 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
     @Query("SELECT u.id, u.username, COALESCE(SUM(a.calculatedCo2e), 0.0) as total " +
            "FROM User u LEFT JOIN ActivityLog a ON u.id = a.user.id AND a.logDate BETWEEN :startDate AND :endDate " +
            "GROUP BY u.id, u.username " +
-           "ORDER BY total ASC")
+           "ORDER BY total ASC, u.id ASC")
     List<Object[]> getLeaderboard(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 
     // Leaderboard within an organization

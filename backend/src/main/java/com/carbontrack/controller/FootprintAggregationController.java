@@ -28,7 +28,7 @@ public class FootprintAggregationController {
     ) {
         Long targetUserId = resolveUserId(user, userId);
         LocalDate start = startDate != null ? startDate : LocalDate.now().minusDays(30);
-        LocalDate end = endDate != null ? endDate : LocalDate.now();
+        LocalDate end = endDate != null ? endDate : LocalDate.now().plusDays(7);
         return ResponseEntity.ok(footprintAggregationService.getDailySummary(targetUserId, start, end));
     }
 
@@ -41,7 +41,7 @@ public class FootprintAggregationController {
     ) {
         Long targetUserId = resolveUserId(user, userId);
         LocalDate start = startDate != null ? startDate : LocalDate.now().minusWeeks(12);
-        LocalDate end = endDate != null ? endDate : LocalDate.now();
+        LocalDate end = endDate != null ? endDate : LocalDate.now().plusDays(7);
         return ResponseEntity.ok(footprintAggregationService.getWeeklySummary(targetUserId, start, end));
     }
 
@@ -54,7 +54,7 @@ public class FootprintAggregationController {
     ) {
         Long targetUserId = resolveUserId(user, userId);
         LocalDate start = startDate != null ? startDate : LocalDate.now().minusMonths(6);
-        LocalDate end = endDate != null ? endDate : LocalDate.now();
+        LocalDate end = endDate != null ? endDate : LocalDate.now().plusDays(7);
         return ResponseEntity.ok(footprintAggregationService.getMonthlySummary(targetUserId, start, end));
     }
 

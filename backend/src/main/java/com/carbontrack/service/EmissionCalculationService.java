@@ -2,8 +2,6 @@ package com.carbontrack.service;
 
 import com.carbontrack.entity.ActivityCategory;
 import com.carbontrack.entity.EmissionFactor;
-import com.carbontrack.exception.ResourceNotFoundException;
-import com.carbontrack.repository.EmissionFactorRepository;
 import com.carbontrack.strategy.EmissionCalculationStrategy;
 import com.carbontrack.strategy.EmissionStrategyFactory;
 import lombok.RequiredArgsConstructor;
@@ -13,13 +11,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class EmissionCalculationService {
 
-    private final EmissionFactorRepository emissionFactorRepository;
+    private final EmissionFactorCacheService emissionFactorCacheService;
     private final EmissionStrategyFactory strategyFactory;
 
     public double calculateCo2e(ActivityCategory category, String activityType, double quantity) {
-        EmissionFactor factor = emissionFactorRepository.findByActivityType(activityType)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "No emission factor configured for activity type: " + activityType));
+        EmissionFactor factor = emissionFactorCacheService.getEmissionFactor(activityType);
         
         // Assert categories match to prevent rule inconsistencies
         if (factor.getCategory() != category) {

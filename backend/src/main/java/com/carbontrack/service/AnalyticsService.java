@@ -2,13 +2,20 @@ package com.carbontrack.service;
 
 import com.carbontrack.dto.*;
 import com.carbontrack.entity.ActivityCategory;
+import com.carbontrack.entity.ActivityLog;
 import com.carbontrack.entity.Badge;
 import com.carbontrack.entity.User;
 import com.carbontrack.repository.ActivityLogRepository;
 import com.carbontrack.repository.UserRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.type.TypeReference;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -22,6 +29,10 @@ public class AnalyticsService {
 
     private final ActivityLogRepository activityLogRepository;
     private final UserRepository userRepository;
+    private final ObjectMapper objectMapper;
+
+    @Value("${gemini.api.key:}")
+    private String geminiApiKey;
 
     @Transactional(readOnly = true)
     public AnalyticsSummaryDto getSummary(User user) {
@@ -111,24 +122,34 @@ public class AnalyticsService {
                 .map(Badge::getName)
                 .collect(Collectors.toList());
 
-        // 5. Peer Benchmarking Module
-        List<Object[]> allUsersRanking = activityLogRepository.getAllUsersFootprintRanking();
-        int rank = 1;
-        for (int i = 0; i < allUsersRanking.size(); i++) {
-            Object[] u = allUsersRanking.get(i);
-            if (u[0] != null && u[0].equals(userId)) {
-                rank = i + 1;
+        List<Object[]> lbRows = activityLogRepository.getLeaderboard(currentMonthStart, currentMonthEnd);
+        int lbRank = -1;
+        for (int i = 0; i < lbRows.size(); i++) {
+            if (lbRows.get(i)[0] != null && lbRows.get(i)[0].toString().equals(userId.toString())) {
+                lbRank = i + 1;
                 break;
             }
         }
         
+        if (lbRank == 1 && !badges.contains("Earth Savior")) {
+            badges.add("Earth Savior");
+        } else if (lbRank == 2 && !badges.contains("Climate Guardian")) {
+            badges.add("Climate Guardian");
+        } else if (lbRank == 3 && !badges.contains("Eco Warrior")) {
+            badges.add("Eco Warrior");
+        }
+
+        // 5. Peer Benchmarking Module
+        // Use monthly leaderboard rank instead of all-time rank so that it matches the user's dashboard and badges
+        int rank = lbRank > 0 ? lbRank : 1;
+        
         double percentile = 100.0;
-        if (allUsersRanking.size() > 1) {
+        if (lbRows.size() > 1) {
             // Percentile logic: lower rank means better (lower emissions). 
             // e.g. rank 1 of 10 -> (10-1)/(10-1) * 100 = 100%. Usually it's top (100 - percentile)%
             // Top X% = rank / totalUsers * 100
-            percentile = ((double) rank / allUsersRanking.size()) * 100.0;
-        } else if (allUsersRanking.size() == 1) {
+            percentile = ((double) rank / lbRows.size()) * 100.0;
+        } else if (lbRows.size() == 1) {
             percentile = 1.0; // Only user, Top 1%
         }
 
@@ -156,7 +177,7 @@ public class AnalyticsService {
         PeerBenchmarkingDto benchmarking = PeerBenchmarkingDto.builder()
                 .userPercentile(Math.round(percentile * 10.0) / 10.0)
                 .userRank(rank)
-                .totalUsers(allUsersRanking.size())
+                .totalUsers(lbRows.size())
                 .categoryComparisons(categoryComparisons)
                 .build();
 
@@ -204,6 +225,65 @@ public class AnalyticsService {
     @Transactional(readOnly = true)
     public List<RecommendationDto> getRecommendations(User user) {
         Long userId = user.getId();
+
+        if (geminiApiKey != null && !geminiApiKey.trim().isEmpty()) {
+            try {
+                org.springframework.data.domain.Page<ActivityLog> logsPage = activityLogRepository.findByUserIdOrderByLogDateDesc(userId, PageRequest.of(0, 30));
+                List<ActivityLog> logs = logsPage.getContent();
+
+                StringBuilder promptBuilder = new StringBuilder();
+                promptBuilder.append("You are a carbon footprint and sustainability analyst. ")
+                             .append("Based on the user's logged activity history below:\n");
+
+                if (logs.isEmpty()) {
+                    promptBuilder.append("- No logged activities yet.\n");
+                } else {
+                    for (ActivityLog log : logs) {
+                        promptBuilder.append(String.format("- Date: %s, Category: %s, Activity Type: %s, Quantity: %f %s, CO2e: %f kg\n",
+                            log.getLogDate(), log.getCategory(), log.getActivityType(), log.getQuantity(), log.getUnit(), log.getCalculatedCo2e()));
+                    }
+                }
+
+                promptBuilder.append("\nGenerate 2-3 personalized, realistic, and highly actionable carbon reduction tips. ")
+                             .append("Focus on their high emission categories or suggest general onboarding tips if they have few logs. ")
+                             .append("Format the response strictly as a JSON array of objects, containing these fields: ")
+                             .append("'category' (MUST be one of: 'TRANSPORT', 'FOOD', 'ELECTRICITY', 'SHOPPING'), ")
+                             .append("'tip' (actionable recommendation string), ")
+                             .append("'estimatedSavings' (e.g. 'Saves ~X kg CO2e / week'), ")
+                             .append("'actionKey' (unique lowercase snake_case code, e.g. 'use_public_transit'). ")
+                             .append("Do not wrap the JSON in code blocks (e.g. ```json), return raw JSON text.");
+
+                String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + geminiApiKey;
+
+                Map<String, Object> textPart = Map.of("text", promptBuilder.toString());
+                Map<String, Object> part = Map.of("parts", List.of(textPart));
+                Map<String, Object> payload = Map.of(
+                    "contents", List.of(part),
+                    "generationConfig", Map.of("responseMimeType", "application/json")
+                );
+
+                RestTemplate restTemplate = new RestTemplate();
+                String responseJson = restTemplate.postForObject(url, payload, String.class);
+
+                if (responseJson != null) {
+                    JsonNode rootNode = objectMapper.readTree(responseJson);
+                    String resultJson = rootNode.path("candidates")
+                                                .path(0)
+                                                .path("content")
+                                                .path("parts")
+                                                .path(0)
+                                                .path("text")
+                                                .asText();
+
+                    if (resultJson != null && !resultJson.trim().isEmpty()) {
+                        return objectMapper.readValue(resultJson, new TypeReference<List<RecommendationDto>>() {});
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("Gemini recommendation generation failed: " + e.getMessage());
+            }
+        }
+
         List<Object[]> breakdownData = activityLogRepository.getCategoryBreakdownByUserId(userId);
         
         ActivityCategory highestCat = null;
