@@ -18,9 +18,13 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
 
     Page<ActivityLog> findByUserIdOrderByLogDateDesc(Long userId, Pageable pageable);
 
+    List<ActivityLog> findByUserIdAndLogDateBetweenOrderByLogDateDesc(Long userId, LocalDate startDate, LocalDate endDate);
+
     Page<ActivityLog> findAllByOrderByLogDateDesc(Pageable pageable);
 
     Page<ActivityLog> findByUserOrganizationIdOrderByLogDateDesc(Long orgId, Pageable pageable);
+
+    List<ActivityLog> findByUserOrganizationIdAndLogDateBetweenOrderByLogDateDesc(Long orgId, LocalDate startDate, LocalDate endDate);
 
     @Query("SELECT SUM(a.calculatedCo2e) FROM ActivityLog a WHERE a.user.id = :userId")
     Double getTotalCo2eByUserId(@Param("userId") Long userId);

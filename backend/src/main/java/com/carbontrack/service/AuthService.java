@@ -212,6 +212,7 @@ public class AuthService {
                 .goalsVisible(persistentUser.getGoalsVisible())
                 .organizationName(persistentUser.getOrganization() != null ? persistentUser.getOrganization().getName() : null)
                 .role(persistentUser.getRole().name())
+                .preferredLanguage(persistentUser.getPreferredLanguage())
                 .build();
     }
 
@@ -226,6 +227,9 @@ public class AuthService {
         if (dto.getGoalsVisible() != null) {
             persistentUser.setGoalsVisible(dto.getGoalsVisible());
         }
+        if (dto.getPreferredLanguage() != null) {
+            persistentUser.setPreferredLanguage(dto.getPreferredLanguage());
+        }
         
         User saved = userRepository.save(persistentUser);
         return com.carbontrack.dto.UserProfileDto.builder()
@@ -234,6 +238,7 @@ public class AuthService {
                 .goalsVisible(saved.getGoalsVisible())
                 .organizationName(saved.getOrganization() != null ? saved.getOrganization().getName() : null)
                 .role(saved.getRole().name())
+                .preferredLanguage(saved.getPreferredLanguage())
                 .build();
     }
 }

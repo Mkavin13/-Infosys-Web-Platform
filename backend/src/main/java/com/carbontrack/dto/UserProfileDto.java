@@ -13,4 +13,5 @@ public class UserProfileDto {
     private Boolean goalsVisible;
     private String organizationName;
     private String role;
+    private String preferredLanguage;
 }
