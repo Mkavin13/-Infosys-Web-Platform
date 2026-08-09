@@ -41,4 +41,9 @@ public class AuthController {
         }
         return ResponseEntity.ok(authService.refresh(refreshToken));
     }
+
+    @GetMapping("/health")
+    public ResponseEntity<Map<String, String>> health() {
+        return ResponseEntity.ok(Map.of("status", "UP", "message", "CarbonTrack Backend Service is operational"));
+    }
 }

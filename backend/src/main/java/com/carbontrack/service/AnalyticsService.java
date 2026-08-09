@@ -122,24 +122,34 @@ public class AnalyticsService {
                 .map(Badge::getName)
                 .collect(Collectors.toList());
 
-        // 5. Peer Benchmarking Module
-        List<Object[]> allUsersRanking = activityLogRepository.getAllUsersFootprintRanking();
-        int rank = 1;
-        for (int i = 0; i < allUsersRanking.size(); i++) {
-            Object[] u = allUsersRanking.get(i);
-            if (u[0] != null && u[0].equals(userId)) {
-                rank = i + 1;
+        List<Object[]> lbRows = activityLogRepository.getLeaderboard(currentMonthStart, currentMonthEnd);
+        int lbRank = -1;
+        for (int i = 0; i < lbRows.size(); i++) {
+            if (lbRows.get(i)[0] != null && lbRows.get(i)[0].toString().equals(userId.toString())) {
+                lbRank = i + 1;
                 break;
             }
         }
         
+        if (lbRank == 1 && !badges.contains("Earth Savior")) {
+            badges.add("Earth Savior");
+        } else if (lbRank == 2 && !badges.contains("Climate Guardian")) {
+            badges.add("Climate Guardian");
+        } else if (lbRank == 3 && !badges.contains("Eco Warrior")) {
+            badges.add("Eco Warrior");
+        }
+
+        // 5. Peer Benchmarking Module
+        // Use monthly leaderboard rank instead of all-time rank so that it matches the user's dashboard and badges
+        int rank = lbRank > 0 ? lbRank : 1;
+        
         double percentile = 100.0;
-        if (allUsersRanking.size() > 1) {
+        if (lbRows.size() > 1) {
             // Percentile logic: lower rank means better (lower emissions). 
             // e.g. rank 1 of 10 -> (10-1)/(10-1) * 100 = 100%. Usually it's top (100 - percentile)%
             // Top X% = rank / totalUsers * 100
-            percentile = ((double) rank / allUsersRanking.size()) * 100.0;
-        } else if (allUsersRanking.size() == 1) {
+            percentile = ((double) rank / lbRows.size()) * 100.0;
+        } else if (lbRows.size() == 1) {
             percentile = 1.0; // Only user, Top 1%
         }
 
@@ -167,7 +177,7 @@ public class AnalyticsService {
         PeerBenchmarkingDto benchmarking = PeerBenchmarkingDto.builder()
                 .userPercentile(Math.round(percentile * 10.0) / 10.0)
                 .userRank(rank)
-                .totalUsers(allUsersRanking.size())
+                .totalUsers(lbRows.size())
                 .categoryComparisons(categoryComparisons)
                 .build();
 

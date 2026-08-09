@@ -20,8 +20,8 @@ public class LeaderboardController {
     private final LeaderboardService leaderboardService;
 
     @GetMapping
-    public ResponseEntity<List<LeaderboardUserDto>> getGlobalLeaderboard() {
-        return ResponseEntity.ok(leaderboardService.getGlobalLeaderboard());
+    public ResponseEntity<List<LeaderboardUserDto>> getGlobalLeaderboard(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(leaderboardService.getGlobalLeaderboard(user));
     }
 
     @GetMapping("/org")

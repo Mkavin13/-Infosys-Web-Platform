@@ -42,8 +42,11 @@ public class StreakEventListener {
 
             if (user.getCurrentStreak() >= 30) {
                 badgeService.awardBadgeDirectly(user, "30-Day Streak");
+                badgeService.awardBadgeDirectly(user, "7-Day Streak");
+                badgeService.awardBadgeDirectly(user, "7-Day Logging Streak");
             } else if (user.getCurrentStreak() >= 7) {
                 badgeService.awardBadgeDirectly(user, "7-Day Streak");
+                badgeService.awardBadgeDirectly(user, "7-Day Logging Streak");
             }
         });
     }

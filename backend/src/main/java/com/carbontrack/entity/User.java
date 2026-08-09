@@ -45,6 +45,10 @@ public class User implements UserDetails {
     private String preferredUnit = "METRIC";
 
     @Builder.Default
+    @Column(name = "preferred_language", length = 10)
+    private String preferredLanguage = "en";
+
+    @Builder.Default
     @Column(name = "goals_visible")
     private Boolean goalsVisible = true;
 

@@ -18,9 +18,13 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
 
     Page<ActivityLog> findByUserIdOrderByLogDateDesc(Long userId, Pageable pageable);
 
+    List<ActivityLog> findByUserIdAndLogDateBetweenOrderByLogDateDesc(Long userId, LocalDate startDate, LocalDate endDate);
+
     Page<ActivityLog> findAllByOrderByLogDateDesc(Pageable pageable);
 
     Page<ActivityLog> findByUserOrganizationIdOrderByLogDateDesc(Long orgId, Pageable pageable);
+
+    List<ActivityLog> findByUserOrganizationIdAndLogDateBetweenOrderByLogDateDesc(Long orgId, LocalDate startDate, LocalDate endDate);
 
     @Query("SELECT SUM(a.calculatedCo2e) FROM ActivityLog a WHERE a.user.id = :userId")
     Double getTotalCo2eByUserId(@Param("userId") Long userId);
@@ -45,7 +49,7 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
     @Query("SELECT u.id, u.username, COALESCE(SUM(a.calculatedCo2e), 0.0) as total " +
            "FROM User u LEFT JOIN ActivityLog a ON u.id = a.user.id AND a.logDate BETWEEN :startDate AND :endDate " +
            "GROUP BY u.id, u.username " +
-           "ORDER BY total ASC")
+           "ORDER BY total ASC, u.id ASC")
     List<Object[]> getLeaderboard(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 
     // Leaderboard within an organization
