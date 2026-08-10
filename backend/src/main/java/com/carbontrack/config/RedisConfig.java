@@ -54,7 +54,7 @@ public class RedisConfig implements CachingConfigurer {
 
         // Ping Redis port to check connectivity
         try (java.net.Socket socket = new java.net.Socket()) {
-            socket.connect(new java.net.InetSocketAddress(host, port), 500); // 500ms timeout
+            socket.connect(new java.net.InetSocketAddress(host, port), 2000); // 2000ms timeout
             
             // Redis is available! Build RedisCacheManager
             ObjectMapper objectMapper = new ObjectMapper();
